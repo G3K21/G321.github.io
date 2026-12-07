@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAYATHRI K | 3D Spatial Portfolio — DevOps • DevSecOps • AI/MLOps</title>
+  <meta name="description" content="Interactive 3D spatial engineering portfolio of Gayathri K — DevOps Engineer, DevSecOps, and AI/MLOps Infrastructure Engineer with 5 years of experience." />
+  <meta name="keywords" content="Gayathri K, DevOps Engineer, DevSecOps, AI MLOps, Kubernetes, GKE, RKE2, GCP, AWS, GitHub Actions, Argo CD, Terraform, Ollama, GPU Inference" />
+  <meta name="author" content="Gayathri K" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GAYATHRI K — 3D Spatial DevOps & AI/MLOps Portfolio" />
+  <meta property="og:description" content="Engineering reliable infrastructure, secure delivery pipelines, and scalable cloud platforms." />
+  <meta property="og:url" content="https://g3k21.github.io/G321.github.io/" />
+
+  <!-- Inline SVG Data URI Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070B'/%3E%3Cpath d='M32 10L52 21.5V44.5L32 56L12 44.5V21.5L32 10Z' fill='none' stroke='%2300F5D4' stroke-width='3'/%3E%3Ccircle cx='32' cy='33' r='8' fill='%239B5DE5'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07070B',
+            basalt: '#0B0D14',
+            emeraldBio: '#00F5D4',
+            amethyst: '#9B5DE5',
+            champagne: '#F5CB5C',
+            ivoryEdge: '#F1F5F9',
+            mutedMist: '#94A3B8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js r128 & Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07070B;
+      --bg-basalt: #0B0D14;
+      --accent-teal: #00F5D4;
+      --accent-purple: #9B5DE5;
+      --accent-gold: #F5CB5C;
+      --ivory-edge: #F1F5F9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory-edge);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body.mode-3d {
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.mode-2d {
+      overflow-y: auto;
+      overflow-x: hidden;
+      user-select: auto;
+    }
+
+    .glass-panel {
+      background: rgba(11, 13, 20, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(241, 245, 249, 0.11);
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(17, 21, 32, 0.9) 0%, rgba(9, 11, 17, 0.95) 100%);
+      border: 1px solid rgba(241, 245, 249, 0.09);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 12px 30px -12px rgba(0, 245, 212, 0.2);
+    }
+
+    .spatial-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    .spatial-pin:hover {
+      border-color: #00F5D4;
+      background: rgba(7, 7, 11, 0.96);
+      z-index: 25;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 7, 11, 0.65);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(241, 245, 249, 0.2);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F5D4;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumePrintableArea,
+      #resumePrintableArea * {
+        visibility: visible;
+      }
+      #resumePrintableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 20px !important;
+      }
+    }
+
+
+    /* Motion layer: cloud hero, parallax, pipeline, GPU and cursor particles */
+    .motion-cloud-wrap{height:220px;display:grid;place-items:center;perspective:900px;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(0,245,212,.18);border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(0,245,212,.12),transparent 58%),linear-gradient(135deg,rgba(15,23,42,.75),rgba(7,7,11,.92))}
+    .motion-cloud{width:150px;height:82px;position:relative;transform-style:preserve-3d;animation:cloudOrbit 12s ease-in-out infinite}
+    .motion-cloud:before,.motion-cloud:after{content:"";position:absolute;background:linear-gradient(145deg,#d9ffff,#65dccc 55%,#8d78d8);border:1px solid rgba(255,255,255,.55);box-shadow:0 0 28px rgba(0,245,212,.35),inset -8px -9px 18px rgba(20,60,90,.22)}
+    .motion-cloud:before{width:145px;height:54px;left:2px;top:28px;border-radius:45px}
+    .motion-cloud:after{width:78px;height:78px;left:37px;top:0;border-radius:50%;box-shadow:0 0 30px rgba(0,245,212,.3),-35px 24px 0 -12px #baf7ef,35px 25px 0 -14px #9de9e2}
+    .cloud-orbit{position:absolute;inset:22px 18%;border:1px solid rgba(0,245,212,.45);border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg);animation:orbitSpin 8s linear infinite}
+    .cloud-chip{position:absolute;padding:6px 10px;border:1px solid rgba(0,245,212,.3);border-radius:9px;background:rgba(7,7,11,.8);font:10px 'JetBrains Mono',monospace;color:#b8fff4;box-shadow:0 0 18px rgba(0,245,212,.12);animation:chipFloat 4s ease-in-out infinite}
+    .cloud-chip.c1{left:8%;top:18%}.cloud-chip.c2{right:8%;top:24%;animation-delay:-1.2s}.cloud-chip.c3{left:18%;bottom:12%;animation-delay:-2s}
+    @keyframes cloudOrbit{0%,100%{transform:rotateY(-18deg) rotateX(7deg) translateY(0)}50%{transform:rotateY(18deg) rotateX(-5deg) translateY(-10px)}}
+    @keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(340deg)}}
+    @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .pipeline-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:center}
+    .pipeline-step{position:relative;text-align:center;padding:13px 6px;border:1px solid rgba(0,245,212,.22);border-radius:12px;background:rgba(7,7,11,.72);font:10px 'JetBrains Mono',monospace;color:#dbeafe;overflow:hidden}
+    .pipeline-step:after{content:"";position:absolute;left:-60%;top:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,245,212,.32),transparent);transform:skewX(-20deg);animation:pipeFlow 2.4s linear infinite}
+    .pipeline-step:nth-child(2):after{animation-delay:.35s}.pipeline-step:nth-child(3):after{animation-delay:.7s}.pipeline-step:nth-child(4):after{animation-delay:1.05s}.pipeline-step:nth-child(5):after{animation-delay:1.4s}
+    @keyframes pipeFlow{to{left:130%}}
+    .gpu-panel{position:relative;overflow:hidden;border:1px solid rgba(155,93,229,.35);background:radial-gradient(circle at 50% 40%,rgba(155,93,229,.16),transparent 62%),rgba(7,7,11,.7)}
+    .gpu-core{width:78px;height:78px;margin:auto;border:2px solid #9b5de5;border-radius:18px;display:grid;place-items:center;color:#e9d5ff;font:700 12px 'JetBrains Mono',monospace;box-shadow:0 0 18px rgba(155,93,229,.35),inset 0 0 18px rgba(155,93,229,.18);animation:gpuPulse 1.8s ease-in-out infinite}
+    .gpu-data{height:3px;border-radius:5px;background:linear-gradient(90deg,transparent,#9b5de5,#00f5d4,transparent);animation:dataFlow 1.4s linear infinite}
+    @keyframes gpuPulse{50%{transform:scale(1.07);box-shadow:0 0 36px rgba(155,93,229,.65),inset 0 0 24px rgba(155,93,229,.35)}}
+    @keyframes dataFlow{from{background-position:-120px 0}to{background-position:160px 0}}
+    .motion-card{transform-style:preserve-3d;transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease;will-change:transform}
+    .motion-card:hover{border-color:rgba(0,245,212,.65);box-shadow:0 18px 42px rgba(0,245,212,.14),0 0 0 1px rgba(0,245,212,.12)}
+    .reveal-on-scroll{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+    #cursorParticles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;mix-blend-mode:screen}
+    .parallax-scene{transform:translate3d(0,var(--parallax-y,0px),0);transition:transform .08s linear}
+    @media(max-width:640px){.pipeline-track{grid-template-columns:1fr}.pipeline-step:after{animation-duration:3s}.motion-cloud-wrap{height:190px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal-on-scroll{opacity:1;transform:none}#cursorParticles{display:none}}
+
+    /* Interactive engineering lab */
+    .lab-node{border:1px solid rgba(0,245,212,.25);background:rgba(10,18,30,.8);border-radius:12px;padding:12px 14px;color:#dbeafe;font:11px 'JetBrains Mono',monospace;transition:.2s;min-width:105px}
+    .lab-node:hover,.lab-node[aria-pressed="true"]{border-color:#00f5d4;box-shadow:0 0 22px rgba(0,245,212,.18);transform:translateY(-2px);color:#b8fff4}
+    .lab-detail{border:1px solid rgba(0,245,212,.18);background:rgba(0,0,0,.24);border-radius:12px;padding:14px;min-height:82px;color:#cbd5e1;font-size:12px;line-height:1.6}
+    .pipeline-step.is-running{border-color:#00f5d4;color:#b8fff4;box-shadow:0 0 22px rgba(0,245,212,.22)}
+    .pipeline-step.is-done{border-color:rgba(34,197,94,.7);color:#86efac;background:rgba(22,101,52,.16)}
+    .pipeline-step.is-failed{border-color:rgba(248,113,113,.8);color:#fca5a5}
+    .lab-action{border:1px solid rgba(0,245,212,.35);background:rgba(0,245,212,.1);color:#b8fff4;border-radius:9px;padding:8px 12px;font:11px 'JetBrains Mono',monospace;transition:.2s}
+    .lab-action:hover{background:rgba(0,245,212,.2);border-color:#00f5d4}
+    .lab-action:disabled{opacity:.45;cursor:not-allowed}
+    .pod{width:38px;height:38px;border:1px solid rgba(0,245,212,.45);border-radius:10px;display:grid;place-items:center;background:rgba(0,245,212,.08);font:9px 'JetBrains Mono',monospace;color:#b8fff4;transition:.25s}
+    .pod.pending{border-color:rgba(248,113,113,.6);background:rgba(127,29,29,.18);color:#fca5a5}
+    .terminal-output{background:#030712;border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:12px;color:#a7f3d0;font:11px/1.65 'JetBrains Mono',monospace;white-space:pre-wrap;min-height:100px;overflow:auto}
+    .meter-track{height:7px;background:rgba(148,163,184,.16);border-radius:20px;overflow:hidden}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#9b5de5,#00f5d4);border-radius:20px;transition:width 1s ease}
+    @media(prefers-reduced-motion:reduce){.lab-node:hover{transform:none}.meter-fill{transition:none}}
+
+  </style>
+</head>
+<body class="mode-3d antialiased selection:bg-emeraldBio selection:text-obsidian">
+  <canvas id="cursorParticles" aria-hidden="true"></canvas>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-panel rounded-full px-4 py-2 border border-emeraldBio/45 shadow-2xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emeraldBio animate-ping"></span>
+      <span id="toastMessage" class="font-mono text-xs text-ivoryEdge">Notification</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SLIM TOP COMMAND BAR
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-3 pointer-events-none">
+    <div class="max-w-[1640px] mx-auto glass-panel rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2.5 pointer-events-auto shadow-2xl">
+      <!-- Identity & Live Character Status -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="walkToStation(1)" class="w-9 h-9 rounded-xl bg-basalt border border-emeraldBio/60 flex items-center justify-center shadow-md hover:scale-105 transition-transform shrink-0">
+          <span class="font-mono font-bold text-sm text-emeraldBio">GK</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm sm:text-base tracking-wide text-ivoryEdge truncate">GAYATHRI K</span>
+            <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emeraldBio/12 border border-emeraldBio/30 font-mono text-[10px] text-emeraldBio shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldBio animate-pulse"></span>
+              <span id="liveCharacterStatus">Inspecting Cloud Core</span>
+            </span>
+          </div>
+          <p class="font-mono text-[10px] sm:text-[11px] text-mutedMist truncate">
+            DevOps Engineer <span class="text-emeraldBio">|</span> DevSecOps <span class="text-amethyst">|</span> AI/MLOps
+          </p>
+        </div>
+      </div>
+
+      <!-- Career Stage Walk Selector Pills -->
+      <div class="hidden xl:flex items-center gap-1 px-2 py-1 rounded-xl bg-obsidian/85 border border-white/10">
+        <span class="font-mono text-[10px] text-champagne px-2 flex items-center gap-1">
+          <i data-lucide="footprints" class="w-3 h-3"></i>
+          CAREER PATH:
+        </span>
+        <button type="button" data-stage="0" onclick="setCareerStage(0)" class="career-stage-btn px-2.5 py-1 rounded-lg font-mono text-[10px] text-mutedMist hover:text-ivoryEdge transition-all">
+          2022–23 Trainee
+        </button>
+        <button type="button" data-stage="1" onclick="setCareerStage(1)" class="career-stage-btn px-2.5 py-1 rounded-lg font-mono text-[10px] text-mutedMist hover:text-ivoryEdge transition-all">
+          2023–25 Cloud NOC
+        </button>
+        <button type="button" data-stage="2" onclick="setCareerStage(2)" class="career-stage-btn px-2.5 py-1 rounded-lg font-mono text-[10px] bg-emeraldBio text-obsidian font-semibold transition-all">
+          2026+ DevOps & AI
+        </button>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="walkToStation(6)"
+          class="hidden sm:flex px-3 py-2 rounded-xl bg-amethyst/20 hover:bg-amethyst/30 border border-amethyst/45 font-mono text-[11px] text-ivoryEdge items-center gap-1.5 transition-colors"
+        >
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-amethyst"></i>
+          <span>View My Work</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openResumeModal()"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-emeraldBio text-obsidian font-semibold text-xs hover:bg-emeraldBio/90 transition-all shadow-lg shadow-emeraldBio/20 flex items-center gap-1.5"
+        >
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Resume</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="walkToStation(8)"
+          class="hidden md:flex px-3 py-2 rounded-xl bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 font-mono text-[11px] text-champagne items-center gap-1.5 transition-colors"
+        >
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>Contact</span>
+        </button>
+
+        <button
+          id="viewModeToggleBtn"
+          type="button"
+          onclick="toggleViewMode()"
+          title="Switch between 3D Campus and 2D Accessible View"
+          class="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-mono text-[11px] text-ivoryEdge flex items-center gap-1.5 transition-colors"
+        >
+          <i data-lucide="box" class="w-3.5 h-3.5 text-emeraldBio"></i>
+          <span id="viewModeLabel">2D View</span>
+        </button>
+
+        <button
+          id="cinemaToggleBtn"
+          type="button"
+          onclick="toggleCinemaMode()"
+          title="Hide/Show HUD Panels"
+          class="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-mono text-[11px] text-ivoryEdge flex items-center gap-1.5 transition-colors"
+        >
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-champagne"></i>
+          <span class="hidden lg:inline">HUD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       FULL-VIEWPORT 3D SPATIAL CAMPUS (100vw x 100vh)
+  ====================================================================== -->
+  <div id="spatialViewport" class="fixed inset-0 w-screen h-screen overflow-hidden bg-obsidian">
+    <!-- Three.js WebGL Canvas -->
+    <canvas id="spatialCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+    <!-- Minimal Projected Screen-Space Station Markers -->
+    <div id="spatialPinsLayer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Compact Movement & Camera Guide Pill (Bottom-Left) -->
+    <div id="cameraControlHud" class="fixed bottom-20 left-3 sm:left-5 z-30 glass-panel rounded-2xl px-3 py-2 pointer-events-auto shadow-xl hidden sm:flex items-center gap-2 text-[11px] font-mono text-mutedMist">
+      <span class="text-emeraldBio font-semibold">Click Ground</span> to walk Gayathri •
+      <span class="text-champagne font-semibold">WASD</span> Move •
+      <span class="text-amethyst font-semibold">Drag</span> Orbit
+      <button type="button" onclick="resetPanoramicView()" class="ml-1 px-2 py-0.5 rounded-lg bg-white/10 hover:bg-emeraldBio/20 text-ivoryEdge">
+        Overview
+      </button>
+    </div>
+
+    <!-- Clean Slide-Over Engineering Inspector Drawer -->
+    <aside
+      id="inspectorDrawer"
+      aria-label="Spatial Station Inspector"
+      class="fixed top-20 right-3 sm:right-5 bottom-20 w-[calc(100vw-1.5rem)] sm:w-[425px] lg:w-[450px] z-30 glass-panel rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-transform duration-300"
+    >
+      <!-- Drawer Header -->
+      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-2 shrink-0 bg-obsidian/60">
+        <div class="min-w-0">
+          <div id="drawerTag" class="font-mono text-[10px] text-emeraldBio uppercase tracking-widest truncate">
+            STATION 01 // CLOUD CORE PLAZA
+          </div>
+          <h2 id="drawerTitle" class="font-display text-lg font-bold text-ivoryEdge truncate">
+            Gayathri K — Overview
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="toggleDrawerCollapse()"
+          title="Collapse Inspector Drawer"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-mutedMist hover:text-ivoryEdge shrink-0"
+        >
+          <i data-lucide="panel-right-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Dynamic Body -->
+      <div id="drawerBody" class="p-5 overflow-y-auto flex-1 space-y-4 text-sm text-slate-300 select-text">
+        <!-- Populated dynamically per active 3D station / project / node -->
+      </div>
+    </aside>
+
+    <!-- Compact Re-Open Drawer Pill -->
+    <button
+      id="reopenDrawerBtn"
+      type="button"
+      onclick="toggleDrawerCollapse()"
+      class="hidden fixed top-20 right-3 sm:right-5 z-30 glass-panel px-3.5 py-2 rounded-xl border border-emeraldBio/40 font-mono text-xs text-emeraldBio shadow-xl items-center gap-2 hover:bg-obsidian"
+    >
+      <i data-lucide="panel-right-open" class="w-4 h-4"></i>
+      <span>Inspector</span>
+    </button>
+
+    <!-- Bottom Station Dock & Camera Follow Toggle -->
+    <nav
+      id="bottomZoneDock"
+      aria-label="3D Spatial Stations"
+      class="fixed bottom-3 inset-x-0 z-30 px-3 sm:px-5 pointer-events-none"
+    >
+      <div class="max-w-6xl mx-auto glass-panel rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto pointer-events-auto shadow-2xl">
+        <button type="button" data-zone="1" onclick="walkToStation(1)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] bg-emeraldBio text-obsidian font-semibold transition-all">
+          01 Identity
+        </button>
+        <button type="button" data-zone="2" onclick="walkToStation(2)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          02 CI/CD (-85%)
+        </button>
+        <button type="button" data-zone="3" onclick="walkToStation(3)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          03 K8s & GitOps
+        </button>
+        <button type="button" data-zone="4" onclick="walkToStation(4)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          04 DevSecOps
+        </button>
+        <button type="button" data-zone="5" onclick="walkToStation(5)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          05 AI / GPU
+        </button>
+        <button type="button" data-zone="6" onclick="walkToStation(6)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          06 Projects (6)
+        </button>
+        <button type="button" data-zone="7" onclick="walkToStation(7)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          07 Journey & Skills
+        </button>
+        <button type="button" data-zone="8" onclick="walkToStation(8)" class="zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge transition-all">
+          08 Contact
+        </button>
+
+        <div class="w-px h-5 bg-white/15 mx-1 shrink-0"></div>
+
+        <button
+          id="followAvatarBtn"
+          type="button"
+          onclick="toggleFollowAvatar()"
+          class="shrink-0 px-3 py-2 rounded-xl bg-emeraldBio/15 border border-emeraldBio/40 font-mono text-[11px] text-emeraldBio flex items-center gap-1.5 transition-colors"
+        >
+          <i data-lucide="video" class="w-3.5 h-3.5"></i>
+          <span id="followAvatarLabel">Camera: Follow Gayathri</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       2D ACCESSIBLE / REDUCED-MOTION STRUCTURED FALLBACK VIEW
+  ====================================================================== -->
+  <main id="structured2DView" class="hidden pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12">
+    <!-- Rendered dynamically when toggled to 2D View or when WebGL / reduced-motion requires fallback -->
+  </main>
+
+  
+  <!-- =====================================================================
+      PRINTABLE & DOWNLOADABLE RESUME MODAL
+      Content aligned with GAYATHRI_K_DevOps_Resume_November.pdf
+  ====================================================================== -->
+
+  <div id="resumeModal" role="dialog" aria-modal="true"
+      aria-labelledby="resumeModalHeading"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+
+    <div class="glass-panel rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-champagne/35 shadow-2xl select-text">
+
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-xs text-champagne uppercase">VERIFIED CURRICULUM VITAE</span>
+          <h3 id="resumeModalHeading" class="font-display text-xl font-bold text-ivoryEdge">
+            Gayathri K — Resume
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="window.print()"
+            class="px-3.5 py-2 rounded-xl bg-emeraldBio text-obsidian font-semibold text-xs flex items-center gap-1.5 hover:bg-emeraldBio/90">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+
+          <button type="button" onclick="downloadResumeFile()"
+            class="px-3.5 py-2 rounded-xl bg-champagne text-obsidian font-semibold text-xs flex items-center gap-1.5 hover:bg-champagne/90">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download HTML Resume</span>
+          </button>
+
+          <button type="button" onclick="closeResumeModal()"
+            aria-label="Close Resume Modal"
+            class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-ivoryEdge">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume -->
+      <div id="resumePrintableArea"
+          class="mt-6 bg-white text-slate-900 rounded-xl p-6 sm:p-8 space-y-5 text-xs sm:text-sm leading-relaxed">
+
+        <!-- PERSONAL DETAILS -->
+        <div class="border-b border-slate-300 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">GAYATHRI K</h1>
+            <p class="font-semibold text-teal-800">
+              DevOps Engineer | DevSecOps | AI/MLOps
+            </p>
+          </div>
+
+          <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+            <div>Cuddalore, Tamil Nadu, India</div>
+            <div>Contact: +91 8870149755</div>
+            <div>Email: kgayathri21k@gmail.com</div>
+            <div>LinkedIn: linkedin.com/in/gayathri-k-21g3</div>
+            <div>Portfolio: https://g3k21.github.io/G321.github.io/</div>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-2">
+            Summary
+          </h2>
+
+          <p class="text-slate-700">
+            DevOps Engineer with 5 years of experience across cloud operations,
+            CI/CD engineering, Kubernetes platforms, infrastructure automation
+            and DevSecOps. Implemented and optimized delivery workflows across
+            GCP, AWS, GKE, on-premises RKE2, Cloud Run and virtual machines.
+            Improved backend test execution from 57 to 13 minutes and PR pipeline
+            runtime from 57 to approximately 14 minutes through parallelization,
+            persistent database reuse and runner optimization; reduced monthly
+            CI costs by 85%. Hands-on with GitHub Actions, Jenkins, Terraform,
+            Docker, Helm, Argo CD, SonarQube, Trivy, dependency auditing, OIDC
+            and GCP Workload Identity Federation. Experienced in production
+            troubleshooting, GitOps releases, rollback procedures and
+            GPU-backed AI infrastructure.
+          </p>
+        </section>
+
+        <!-- FUNCTIONAL COMPETENCIES -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-2">
+            Functional Competencies
+          </h2>
+
+          <p class="text-slate-700">
+            CI/CD Architecture & Optimization • GitOps & Release Engineering •
+            Kubernetes & Container Platforms • Cloud Infrastructure (GCP/AWS) •
+            Infrastructure as Code • DevSecOps & Software Supply-Chain Scanning •
+            Cloud IAM & Workload Identity • Production Operations & Incident
+            Troubleshooting • Observability • AI/MLOps Infrastructure
+          </p>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-2">
+            Technical Skills
+          </h2>
+
+          <div class="space-y-1.5 text-slate-700">
+            <p>
+              <strong>Cloud:</strong>
+              GCP (GKE, Cloud SQL, Cloud Storage, Cloud Run) and AWS
+              (EC2, S3, RDS, IAM).
+            </p>
+
+            <p>
+              <strong>DevOps & Containers:</strong>
+              GitHub Actions, Jenkins, Docker, Kubernetes, RKE2, Helm,
+              ArgoCD, Harbor, Git.
+            </p>
+
+            <p>
+              <strong>IaC & Scripting:</strong>
+              Terraform, Bash, PowerShell, YAML.
+            </p>
+
+            <p>
+              <strong>Security & Quality:</strong>
+              SonarQube, Trivy, SCA, OWASP Dependency-Check.
+            </p>
+
+            <p>
+              <strong>AI Infrastructure:</strong>
+              Ollama, Qwen2.5-VL, NVIDIA Device Plugin.
+            </p>
+
+            <p>
+              <strong>Monitoring:</strong>
+              Grafana, CloudWatch, Splunk, Dynatrace, HostMon.
+            </p>
+
+            <p>
+              <strong>Databases & Storage:</strong>
+              PostgreSQL 16, Cloud SQL, Trident, NFS, GCS, PVC.
+            </p>
+
+            <p>
+              <strong>Networking & Systems:</strong>
+              Linux, Windows, DNS, VPN, firewalls, load balancers,
+              Traefik, Ingress, TLS/SSL.
+            </p>
+          </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-3">
+            Professional Experience
+          </h2>
+
+          <div class="space-y-4">
+
+            <!-- STRATEGIC VENTURES -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 font-bold text-slate-900">
+                <span>Strategic Ventures — DevOps Engineer</span>
+                <span>Jan'26 – Present</span>
+              </div>
+
+              <ul class="list-disc pl-5 text-slate-700 mt-2 space-y-1">
+                <li>
+                  <strong>CI/CD performance and cost optimization:</strong>
+                  Led CI/CD improvements for RMS engineering, reducing backend
+                  test execution from 57 to 13 minutes (~77%) and PR pipeline
+                  runtime from 57 to approximately 14 minutes (~75%). Reduced
+                  monthly CI costs by 85% through parallel test execution,
+                  persistent database reuse, runner right-sizing and workflow
+                  optimization.
+                </li>
+
+                <li>
+                  <strong>Cloud and Kubernetes platforms:</strong>
+                  Implemented and managed application workloads across GCP
+                  Cloud Run, VM-based Docker deployments, GKE and on-premises
+                  RKE2, including container delivery, database connectivity
+                  and persistent storage.
+                </li>
+
+                <li>
+                  <strong>GitOps and release engineering:</strong>
+                  Implemented GitOps delivery using Argo CD, Helm, Traefik
+                  and Kubernetes Ingress. Configured rolling-update deployments
+                  and operational rollback procedures; troubleshot pod readiness,
+                  ingress routing, DNS, TLS, registry rate limits, PostgreSQL
+                  connectivity and IAM issues.
+                </li>
+
+                <li>
+                  <strong>DevSecOps integration:</strong>
+                  Integrated SonarQube quality analysis, Trivy image scanning,
+                  Bandit security checks, pip-audit and OWASP Dependency-Check
+                  into CI/CD workflows. Enforced branch protection and
+                  pull-request approval controls.
+                </li>
+
+                <li>
+                  <strong>Secure cloud identity:</strong>
+                  Implemented GitHub Actions OIDC and GCP Workload Identity
+                  Federation for keyless pipeline access, with Cloud SQL
+                  Auth Proxy and IAM database authentication.
+                </li>
+
+                <li>
+                  <strong>AI/MLOps infrastructure:</strong>
+                  Deployed GPU-backed inference workloads using Ollama,
+                  Qwen2.5-VL, InsightFace and faster-whisper; configured
+                  NVIDIA GPU scheduling/runtime integration, persistent
+                  volumes, NetApp ONTAP/Trident and GCS model storage.
+                </li>
+              </ul>
+            </div>
+
+            <!-- FOUNDEVER -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 font-bold text-slate-900">
+                <span>FoundEver CRM India Private Limited — Cloud Specialist (NOC Analyst)</span>
+                <span>Aug'23 – Dec'25</span>
+              </div>
+
+              <ul class="list-disc pl-5 text-slate-700 mt-2 space-y-1">
+                <li>
+                  Resolved application, server and infrastructure incidents
+                  while supporting service availability and SLA commitments.
+                </li>
+
+                <li>
+                  Modified Terraform-managed infrastructure configurations
+                  during critical incidents to help stabilize CPU and memory
+                  utilization across multiple nodes.
+                </li>
+
+                <li>
+                  Investigated alerts, performance degradation and service
+                  outages; coordinated remediation with DevOps, Infrastructure,
+                  Database and Incident Management teams.
+                </li>
+
+                <li>
+                  Supported server patching, configuration troubleshooting,
+                  incident response and service restoration; documented
+                  operational procedures and troubleshooting steps.
+                </li>
+              </ul>
+            </div>
+
+            <!-- TECHNOSPRINT -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 font-bold text-slate-900">
+                <span>Technosprint Info Solutions, India — Associate Trainee</span>
+                <span>Jan'22 – June'23</span>
+              </div>
+
+              <ul class="list-disc pl-5 text-slate-700 mt-2 space-y-1">
+                <li>
+                  Designed a Jenkins CI/CD pipeline to automate application deployment.
+                </li>
+
+                <li>
+                  Containerized and deployed an application using Docker,
+                  Kubernetes and AWS services.
+                </li>
+
+                <li>
+                  Worked with AWS EC2, RDS, S3 and IAM for infrastructure
+                  provisioning and access configuration; configured
+                  CloudWatch monitoring for metrics and logs.
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-2">
+            Education
+          </h2>
+
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <strong class="text-slate-900">
+              IFET College of Engineering, TN, India
+            </strong>
+            <span class="text-slate-600">Aug'18 – June'22</span>
+          </div>
+
+          <p class="text-slate-700">
+            Bachelor of Electronics and Communication Engineering — First Class.
+          </p>
+
+          <p class="text-slate-700">
+            CGPA: 8.3
+          </p>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section>
+          <h2 class="font-bold uppercase tracking-wider text-xs text-slate-800 border-b border-slate-200 pb-1 mb-2">
+            Achievements
+          </h2>
+
+          <ul class="list-disc pl-5 text-slate-700 space-y-1">
+            <li>
+              <strong>77% faster CI/CD:</strong>
+              Reduced reported backend PR pipeline runtime from 57 to
+              15 minutes through parallel execution and runner optimization.
+            </li>
+
+            <li>
+              <strong>DevOps Recognition:</strong>
+              Received performance recognition at Strategic Ventures for
+              DevOps contributions, deployment support, and infrastructure
+              operations.
+            </li>
+
+            <li>
+              <strong>Incident Resolution:</strong>
+              Supported critical infrastructure incidents and service
+              restoration within SLA commitments.
+            </li>
+
+            <li>
+              <strong>Operational Documentation:</strong>
+              Developed internal technical documentation to improve
+              troubleshooting consistency and process repeatability.
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       SPATIAL 3D DATA, WALKABLE 3D GAYATHRI K & THREE.JS CAMPUS ENGINE
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. VERIFIED PORTFOLIO DATA (100% Grounded in User Brief)
+    // =========================================================================
+    const PERSONAL_INFO = {
+      name: 'GAYATHRI K',
+      title: 'DevOps Engineer | DevSecOps | AI/MLOps',
+      tagline: 'Engineering reliable infrastructure, secure delivery pipelines, and scalable cloud platforms.',
+      location: 'Cuddalore, Tamil Nadu, India',
+      phone: '+91 8870149755',
+      email: 'kgayathri21@gmail.com',
+      linkedin: 'https://linkedin.com/in/gayathri-k-21g3',
+      github: 'https://github.com/g3k21',
+      portfolio: 'https://g3k21.github.io/G321.github.io/',
+      experienceYears: '5 Years',
+      summary: [
+        'I am a DevOps Engineer with 5 years of experience across cloud operations, CI/CD engineering, Kubernetes platforms, infrastructure automation, and DevSecOps.',
+        'I have implemented and optimized delivery workflows across Google Cloud Platform, AWS, GKE, on-premises RKE2, Cloud Run, and virtual machine environments.',
+        'My experience includes designing CI/CD pipelines, improving deployment efficiency, implementing GitOps workflows, integrating security scanning into software delivery, managing cloud identity, and troubleshooting production infrastructure.',
+        'I have improved backend test execution from 57 minutes to 13 minutes and PR pipeline runtime from 57 minutes to approximately 14 minutes. Through parallelization, persistent database reuse, runner right-sizing, and workflow optimization, I contributed to an 85% reduction in monthly CI costs.',
+        'I also work with GPU-backed AI inference infrastructure, container orchestration, persistent storage, and model-serving environments. I enjoy solving infrastructure problems, improving engineering workflows, and building reliable platforms that help development teams deliver software safely and efficiently.'
+      ]
+    };
+
+    const CAREER_JOURNEY = [
+      {
+        company: 'Strategic Ventures',
+        role: 'DevOps Engineer',
+        period: 'January 2026 – Present',
+        bullets: [
+          'Designed and optimized CI/CD workflows for backend, frontend, and AI services.',
+          'Improved backend test execution from 57 minutes to 13 minutes.',
+          'Reduced PR pipeline runtime from 57 minutes to approximately 14 minutes.',
+          'Contributed to an 85% reduction in monthly GitHub Actions CI costs.',
+          'Implemented parallel test execution and persistent database reuse.',
+          'Managed GCP infrastructure, GKE, on-premises RKE2, Cloud Run, and VM-based Docker deployments.',
+          'Implemented GitOps delivery using Argo CD, Helm, Traefik, and Kubernetes Ingress.',
+          'Configured rolling deployments and rollback procedures.',
+          'Integrated SonarQube, Trivy, Bandit, pip-audit, and OWASP Dependency-Check into CI/CD.',
+          'Implemented GitHub Actions OIDC and GCP Workload Identity Federation for keyless cloud authentication.',
+          'Worked with Cloud SQL Auth Proxy and IAM database authentication.',
+          'Deployed GPU-backed AI inference workloads using Ollama, Qwen2.5-VL, InsightFace, and faster-whisper.',
+          'Configured NVIDIA GPU scheduling/runtime integration, persistent volumes, NetApp ONTAP/Trident, and GCS model storage.',
+          'Troubleshot Kubernetes readiness, ingress routing, DNS, TLS, registry rate limits, PostgreSQL connectivity, and IAM issues.',
+          'Implemented branch protection and pull-request approval controls.'
+        ]
+      },
+      {
+        company: 'FoundEver CRM India Private Limited',
+        role: 'Cloud Specialist (NOC Analyst)',
+        period: 'August 2023 – December 2025',
+        bullets: [
+          'Supported application, server, and infrastructure operations.',
+          'Investigated production alerts, performance degradation, and service outages.',
+          'Worked with Terraform-managed infrastructure configurations.',
+          'Helped stabilize CPU and memory utilization across multiple nodes during critical incidents.',
+          'Supported server patching, incident response, troubleshooting, and service restoration.',
+          'Coordinated remediation with DevOps, Infrastructure, Database, and Incident Management teams.',
+          'Maintained operational documentation and troubleshooting procedures.',
+          'Supported SLA-driven incident management.'
+        ]
+      },
+      {
+        company: 'Technosprint Info Solutions, India',
+        role: 'Associate Trainee',
+        period: 'January 2022 – June 2023',
+        bullets: [
+          'Designed Jenkins CI/CD pipelines for automated application deployment.',
+          'Containerized applications using Docker.',
+          'Worked with Kubernetes and AWS services.',
+          'Used AWS EC2, RDS, S3, and IAM for infrastructure provisioning and access configuration.',
+          'Configured CloudWatch monitoring for metrics and logs.'
+        ]
+      }
+    ];
+
+    const EDUCATION_INFO = {
+      institution: 'IFET College of Engineering, Tamil Nadu, India',
+      degree: 'Bachelor of Electronics and Communication Engineering',
+      period: 'August 2018 – June 2022',
+      classification: 'First Class',
+      cgpa: '8.3'
+    };
+
+    const SKILL_CATEGORIES = [
+      {
+        name: 'Cloud Platforms',
+        color: '#00F5D4',
+        items: ['Google Cloud Platform', 'GKE', 'Cloud SQL', 'Cloud Storage', 'Cloud Run', 'AWS', 'EC2', 'S3', 'RDS', 'IAM']
+      },
+      {
+        name: 'DevOps & Containers',
+        color: '#F5CB5C',
+        items: ['GitHub Actions', 'Jenkins', 'Docker', 'Kubernetes', 'RKE2', 'Helm', 'Argo CD', 'Harbor', 'Git']
+      },
+      {
+        name: 'IaC & Scripting',
+        color: '#9B5DE5',
+        items: ['Terraform', 'Bash', 'PowerShell', 'YAML']
+      },
+      {
+        name: 'DevSecOps & Quality Engineering',
+        color: '#00F5D4',
+        items: ['SonarQube', 'Trivy', 'OWASP Dependency-Check', 'Bandit', 'pip-audit', 'Software Composition Analysis', 'Branch Protection', 'OIDC', 'Workload Identity Federation']
+      },
+      {
+        name: 'AI/MLOps Infrastructure',
+        color: '#9B5DE5',
+        items: ['Ollama', 'Qwen2.5-VL', 'NVIDIA Device Plugin', 'GPU-backed inference', 'InsightFace', 'faster-whisper']
+      },
+      {
+        name: 'Monitoring & Observability',
+        color: '#F5CB5C',
+        items: ['Grafana', 'CloudWatch', 'Splunk', 'Dynatrace', 'HostMon']
+      },
+      {
+        name: 'Databases & Storage',
+        color: '#00F5D4',
+        items: ['PostgreSQL 16', 'Cloud SQL', 'NetApp ONTAP', 'Trident', 'NFS', 'Google Cloud Storage', 'Persistent Volume Claims']
+      },
+      {
+        name: 'Networking & Systems',
+        color: '#F5CB5C',
+        items: ['Linux', 'Windows', 'DNS', 'VPN', 'Firewalls', 'Load Balancers', 'Traefik', 'Kubernetes Ingress', 'TLS/SSL']
+      }
+    ];
+
+    
+    const PROJECTS = [
+      {
+        id: 'enterprise-cicd',
+        shortName: 'Enterprise CI/CD',
+        title: 'Enterprise Application Delivery Platform',
+        focus: 'Enterprise Application Delivery & CI/CD Engineering',
+        offset: [-7.5, 0, 10.5],
+        accent: 0x00f5d4,
+        metrics: [
+          'Backend Tests: 57m → 13m (77% reduction)',
+          'PR Pipeline: 57m → ~14m (~75% reduction)',
+          'Monthly CI Cost: -85%'
+        ],
+        problem: '57-minute backend test suites and PR pipelines delayed developer feedback and created high monthly CI compute costs.',
+        implementation: [
+          'Designed modular GitHub Actions workflows for backend, frontend, and AI services.',
+          'Implemented parallel test execution and persistent database reuse across test runs.',
+          'Right-sized self-hosted runners and enforced branch protection with PR approval workflows.',
+          'Integrated SonarQube quality gates, Trivy container image scanning, Bandit, and dependency auditing prior to GCP and Kubernetes deployments.'
+        ],
+        nodes: [
+          { label: 'GitHub PR', tools: 'Branch Protection & Approvals', purpose: 'Enforces pull-request review gates and automated status checks.' },
+          { label: 'Parallel Runners', tools: 'GitHub Actions Self-Hosted', purpose: 'Runs test shards concurrently with right-sized runner compute.' },
+          { label: 'Persistent DB', tools: 'PostgreSQL Reuse', purpose: 'Eliminates repeated database bootstrap overhead, cutting tests from 57m to 13m.' },
+          { label: 'DevSecOps Gates', tools: 'SonarQube, Trivy, Bandit, SCA', purpose: 'Validates code quality, dependency CVEs, and Docker image security.' },
+          { label: 'Cloud & Kubernetes Deploy', tools: 'GCP / Kubernetes', purpose: 'Deploys verified backend, frontend, and AI services safely.' }
+        ]
+      },
+      {
+        id: 'cloud-app-deployment',
+        shortName: 'Cloud Deployment',
+        title: 'Cloud-Native Application Infrastructure',
+        focus: 'Cloud Infrastructure & Application Deployment',
+        offset: [-4.5, 0, 12.2],
+        accent: 0xf5cb5c,
+        metrics: [
+          'GCP VM & Docker',
+          'FastAPI + Next.js Runtime',
+          'Cloud SQL & GCS + TLS'
+        ],
+        problem: 'Required reliable cloud infrastructure and automated deployment for containerized backend and frontend services.',
+        implementation: [
+          'Implemented cloud compute VM infrastructure and Docker-based deployment environments.',
+          'Configured Nginx reverse proxy routing and TLS/SSL encryption.',
+          'Configured managed PostgreSQL database connectivity and cloud object storage integration.',
+          'Implemented deployment automation, health checks, and troubleshot database schema, connectivity, and deployment issues.'
+        ],
+        nodes: [
+          { label: 'User', tools: 'HTTPS Client', purpose: 'End-user traffic entering over encrypted TLS.' },
+          { label: 'Frontend', tools: 'Next.js Container', purpose: 'Serves web client assets inside containerized runtime.' },
+          { label: 'Nginx / API Routing', tools: 'Nginx Reverse Proxy + TLS', purpose: 'Routes API traffic and terminates SSL/TLS certificates.' },
+          { label: 'Backend', tools: 'FastAPI Container', purpose: 'Executes application APIs with automated health checks.' },
+          { label: 'Managed Database & Storage', tools: 'Cloud SQL & Object Storage', purpose: 'Provides relational persistence and object storage.' }
+        ]
+      },
+      {
+        id: 'aws-container-platform',
+        shortName: 'AWS ECS Platform',
+        title: 'AWS Container Deployment Platform',
+        focus: 'AWS ECS-based Staging Deployment & Application Infrastructure',
+        offset: [-1.5, 0, 13.0],
+        accent: 0x9b5de5,
+        metrics: [
+          'Keyless GitHub OIDC',
+          'Amazon ECR & ECS',
+          'ALB + AWS RDS'
+        ],
+        problem: 'Needed automated AWS ECS staging deployments without storing static long-lived AWS credentials in CI pipelines.',
+        implementation: [
+          'Configured GitHub Actions OIDC federation with AWS IAM roles for keyless deployment authentication.',
+          'Automated Docker image builds and pushes to Amazon ECR.',
+          'Configured ECS cluster/service definitions, Application Load Balancer routing, and RDS PostgreSQL connectivity.',
+          'Performed container-level application troubleshooting.'
+        ],
+        nodes: [
+          { label: 'GitHub Actions', tools: 'CI/CD Workflow', purpose: 'Builds Docker images and initiates staging rollout.' },
+          { label: 'OIDC → IAM Role', tools: 'Keyless Federation', purpose: 'Exchanges short-lived OIDC token for scoped AWS IAM permissions.' },
+          { label: 'Amazon ECR', tools: 'Container Registry', purpose: 'Stores versioned application container images.' },
+          { label: 'ECS + ALB', tools: 'Container Orchestration & LB', purpose: 'Runs ECS tasks behind Application Load Balancer routing.' },
+          { label: 'App → RDS', tools: 'PostgreSQL Database', purpose: 'Connects containerized application services to managed AWS RDS.' }
+        ]
+      },
+      {
+        id: 'containerized-app',
+        shortName: 'Containerized App',
+        title: 'Containerized Application & Service Integration',
+        focus: 'Containerized Application Deployment',
+        offset: [1.5, 0, 13.0],
+        accent: 0x00f5d4,
+        metrics: [
+          'Backend & Frontend Docker',
+          'Cloud Object Storage',
+          'Shared AI Endpoint'
+        ],
+        problem: 'Required containerized backend and frontend deployment with isolated networking, cloud media persistence, and reuse of an existing AI endpoint.',
+        implementation: [
+          'Configured backend Docker deployment and frontend service deployment.',
+          'Established container networking and structured environment configuration.',
+          'Integrated cloud object storage for media storage and configured connectivity to an existing AI services endpoint.'
+        ],
+        nodes: [
+          { label: 'Frontend Service', tools: 'Docker Container', purpose: 'Delivers the user interface layer in containerized runtime.' },
+          { label: 'Container Network', tools: 'Docker Bridge / DNS', purpose: 'Provides isolated service-to-service communication and environment configuration.' },
+          { label: 'Backend Docker', tools: 'API Container', purpose: 'Processes application requests and coordinates storage/AI calls.' },
+          { label: 'Cloud Storage & AI', tools: 'Object Storage + Existing AI API', purpose: 'Stores media objects and reuses shared AI inference services.' }
+        ]
+      },
+      {
+        id: 'gpu-ai-infrastructure',
+        shortName: 'AI / GPU Infra',
+        title: 'GPU-Accelerated AI Infrastructure',
+        focus: 'AI/MLOps Infrastructure Engineering',
+        offset: [4.5, 0, 12.2],
+        accent: 0x9b5de5,
+        metrics: [
+          'NVIDIA GPU Scheduling',
+          'Ollama + Qwen2.5-VL',
+          'Enterprise Storage + Cloud Storage'
+        ],
+        problem: 'Multimodal vision and speech models required dedicated NVIDIA GPU scheduling on Kubernetes and durable persistent model storage.',
+        implementation: [
+          'Configured NVIDIA GPU runtime and Kubernetes Device Plugin integration for GPU workload scheduling.',
+          'Deployed model-serving workloads for Ollama, Qwen2.5-VL, InsightFace, and faster-whisper.',
+          'Configured Persistent Volume Claims backed by enterprise storage and CSI integration alongside cloud object storage for model storage.'
+        ],
+        nodes: [
+          { label: 'Application → API', tools: 'Service & Ingress', purpose: 'Routes inference requests from client applications to model APIs.' },
+          { label: 'Model Serving', tools: 'Ollama, Qwen2.5-VL, InsightFace, faster-whisper', purpose: 'Executes vision-language, face analysis, and speech-to-text inference.' },
+          { label: 'GPU Runtime', tools: 'NVIDIA Device Plugin & Kubernetes', purpose: 'Schedules and exposes physical GPU compute to Kubernetes pods.' },
+          { label: 'NVIDIA GPU', tools: 'Hardware Acceleration', purpose: 'Accelerates tensor execution for AI model inference.' },
+          { label: 'Persistent Storage', tools: 'Enterprise Storage, CSI, Cloud Storage', purpose: 'Stores model weights and persistent volumes across pod lifecycles.' }
+        ]
+      },
+      {
+        id: 'vm-container-platform',
+        shortName: 'VM Deployment',
+        title: 'VM-Based Containerized Application Platform',
+        focus: 'VM-based Containerized Application Deployment',
+        offset: [7.5, 0, 10.5],
+        accent: 0xf5cb5c,
+        metrics: [
+          'Ubuntu VM + Docker',
+          'Nginx + DNS + TLS',
+          'PostgreSQL & Health Checks'
+        ],
+        problem: 'Required a hardened Ubuntu VM containerized deployment with domain DNS, TLS termination, PostgreSQL persistence, and health checks.',
+        implementation: [
+          'Configured Ubuntu-based VM infrastructure running containerized frontend, backend, and PostgreSQL services.',
+          'Configured Nginx reverse proxy, custom domain DNS routing, and TLS/SSL certificates.',
+          'Implemented application health checks to verify service availability.'
+        ],
+        nodes: [
+          { label: 'User', tools: 'HTTPS Client', purpose: 'Connects securely via custom domain.' },
+          { label: 'Domain / DNS', tools: 'DNS Records', purpose: 'Resolves public domain endpoints to the VM reverse proxy.' },
+          { label: 'Nginx', tools: 'Reverse Proxy & TLS/SSL', purpose: 'Terminates TLS certificates and proxies frontend/backend routes.' },
+          { label: 'App Containers', tools: 'Frontend & Backend Docker', purpose: 'Runs isolated service containers with health monitoring.' },
+          { label: 'PostgreSQL', tools: 'Containerized Database', purpose: 'Provides relational data persistence for the platform.' }
+        ]
+      }
+    ];
+
+
+    const ARCHITECTURE_BLUEPRINTS = [
+      {
+        name: 'CI/CD Lifecycle & Parallel Runner Architecture',
+        nodes: [
+          { label: 'PR & Branch Protection', purpose: 'Enforces code review approvals and automated status checks before merge.' },
+          { label: 'Parallel Test Shards', purpose: 'Splits backend test execution across right-sized self-hosted runners.' },
+          { label: 'Persistent DB Reuse', purpose: 'Reuses warm PostgreSQL state to cut backend tests from 57m to 13m.' },
+          { label: 'Artifact & Rollout', purpose: 'Builds versioned Docker images and executes rolling deployments with rollback readiness.' }
+        ]
+      },
+      {
+        name: 'Kubernetes & GitOps Delivery Workflow',
+        nodes: [
+          { label: 'Git Repository & Helm', purpose: 'Stores declarative Helm charts and environment manifests as single source of truth.' },
+          { label: 'Argo CD Controller', purpose: 'Continuously reconciles cluster state with Git commits on GKE and on-prem RKE2.' },
+          { label: 'Traefik & K8s Ingress', purpose: 'Manages external HTTP/HTTPS routing, DNS host rules, and TLS termination.' },
+          { label: 'Workload Pods', purpose: 'Runs readiness-checked application containers with zero-downtime rolling updates.' }
+        ]
+      },
+      {
+        name: 'Secure Keyless Cloud Authentication',
+        nodes: [
+          { label: 'GitHub Actions OIDC', purpose: 'Mints short-lived cryptographic identity tokens without static cloud secrets.' },
+          { label: 'GCP Workload Identity / AWS IAM', purpose: 'Exchanges OIDC tokens for least-privilege cloud IAM roles.' },
+          { label: 'Cloud SQL Auth Proxy', purpose: 'Establishes encrypted IAM-authenticated tunnels to PostgreSQL databases.' }
+        ]
+      },
+      {
+        name: 'DevSecOps Quality & Security Pipeline',
+        nodes: [
+          { label: 'SonarQube Gate', purpose: 'Evaluates code quality, maintainability, and static security rules.' },
+          { label: 'Bandit & pip-audit', purpose: 'Scans Python source code and audits dependencies for known vulnerabilities.' },
+          { label: 'OWASP Dependency-Check', purpose: 'Performs Software Composition Analysis (SCA) across third-party packages.' },
+          { label: 'Trivy Image Scan', purpose: 'Inspects container filesystem layers for CVEs before registry promotion.' }
+        ]
+      },
+      {
+        name: 'AI/MLOps GPU Inference Infrastructure',
+        nodes: [
+          { label: 'Application → API', purpose: 'Routes multimodal inference traffic to model-serving endpoints.' },
+          { label: 'Model Serving Layer', purpose: 'Hosts Ollama, Qwen2.5-VL, InsightFace, and faster-whisper runtimes.' },
+          { label: 'NVIDIA Device Plugin & GPU', purpose: 'Exposes hardware NVIDIA GPUs to scheduled Kubernetes inference pods.' },
+          { label: 'NetApp ONTAP / Trident & GCS', purpose: 'Backs Persistent Volume Claims and model weights with durable storage.' }
+        ]
+      }
+    ];
+
+    const ACHIEVEMENTS = [
+      '77% reduction in backend test execution time (57 minutes → 13 minutes).',
+      'Approximately 75% reduction in PR pipeline runtime (57 minutes → ~14 minutes).',
+      '85% reduction in monthly CI costs via parallelization, persistent DB reuse, and runner right-sizing.',
+      'Production deployment and infrastructure troubleshooting experience across GCP, AWS, GKE, RKE2, and Linux VMs.',
+      'DevOps performance recognition at Strategic Ventures.',
+      'Experience with secure cloud authentication (OIDC, GCP Workload Identity Federation, IAM DB Auth) and DevSecOps integration.'
+    ];
+
+    // =========================================================================
+    // 2. CAMPUS STATIONS & CAREER WALK LANDMARKS
+    // =========================================================================
+    const STATIONS = {
+      1: {
+        id: 1,
+        tag: 'STATION 01 // CLOUD CORE PLAZA',
+        title: 'GAYATHRI K — Identity & Summary',
+        statusText: 'Inspecting Cloud Core',
+        hardwarePos: [0, 0, 0],
+        walkPos: [1.8, 0.08, 2.2],
+        camOffset: [0, 4.4, 8.8],
+        pinPos: [0, 3.6, 0],
+        pinLabel: '01 Cloud Core'
+      },
+      2: {
+        id: 2,
+        tag: 'STATION 02 // CI/CD & -85% COST LAB',
+        title: '57m → 13m Pipeline & -85% CI Cost',
+        statusText: 'Optimizing CI/CD Runners',
+        hardwarePos: [-11, 0, -5],
+        walkPos: [-8.8, 0.08, -3.5],
+        camOffset: [-11, 5.2, 2.4],
+        pinPos: [-11, 3.4, -5],
+        pinLabel: '02 CI/CD (-85%)'
+      },
+      3: {
+        id: 3,
+        tag: 'STATION 03 // K8S & GITOPS CLUSTER',
+        title: 'GKE, RKE2, Argo CD & Keyless Auth',
+        statusText: 'Reconciling Argo CD GitOps',
+        hardwarePos: [11, 0, -5],
+        walkPos: [8.8, 0.08, -3.5],
+        camOffset: [11, 5.2, 2.4],
+        pinPos: [11, 3.4, -5],
+        pinLabel: '03 K8s & GitOps'
+      },
+      4: {
+        id: 4,
+        tag: 'STATION 04 // DEVSECOPS SECURITY GATE',
+        title: 'SonarQube • Trivy • Bandit • OWASP',
+        statusText: 'Scanning Container CVEs',
+        hardwarePos: [-11, 0, 6],
+        walkPos: [-8.8, 0.08, 4.8],
+        camOffset: [-11, 5.2, 13.5],
+        pinPos: [-11, 3.4, 6],
+        pinLabel: '04 DevSecOps'
+      },
+      5: {
+        id: 5,
+        tag: 'STATION 05 // AI / GPU INFERENCE RACK',
+        title: 'NVIDIA GPU • Ollama • ONTAP / GCS',
+        statusText: 'Managing GPU Inference Rack',
+        hardwarePos: [11, 0, 6],
+        walkPos: [8.8, 0.08, 4.8],
+        camOffset: [11, 5.2, 13.5],
+        pinPos: [11, 3.4, 6],
+        pinLabel: '05 AI / GPU'
+      },
+      6: {
+        id: 6,
+        tag: 'STATION 06 // FEATURED PROJECTS PLAZA',
+        title: '6 Production Infrastructure Projects',
+        statusText: 'Reviewing Production Case Studies',
+        hardwarePos: [0, 0, 11.5],
+        walkPos: [0, 0.08, 8.8],
+        camOffset: [0, 6.2, 19.5],
+        pinPos: [0, 3.4, 11.5],
+        pinLabel: '06 Projects (6)'
+      },
+      7: {
+        id: 7,
+        tag: 'STATION 07 // CAREER & SKILLS OBSERVATORY',
+        title: '5-Year Growth, 8 Tech Domains & Education',
+        statusText: 'Reviewing Career & Skills',
+        hardwarePos: [0, 0, -11.5],
+        walkPos: [0, 0.08, -8.8],
+        camOffset: [0, 5.5, -3.2],
+        pinPos: [0, 3.6, -11.5],
+        pinLabel: '07 Journey & Skills'
+      },
+      8: {
+        id: 8,
+        tag: 'STATION 08 // RECRUITER COMMAND DECK',
+        title: 'Contact & Resume Download',
+        statusText: 'Ready to Connect',
+        hardwarePos: [0, 0, 0],
+        walkPos: [-1.8, 0.08, 2.2],
+        camOffset: [-3.5, 4.5, 8.5],
+        pinPos: null
+      }
+    };
+
+    const CAREER_STAGES = [
+      {
+        stageIndex: 0,
+        careerIdx: 2, // Technosprint Info Solutions (Jan 2022 – Jun 2023)
+        label: '2022–23 Trainee • Technosprint Info Solutions',
+        walkPos: [-2.4, 0.08, -9.2],
+        lookAtPos: [-2.4, 0.08, -11.5],
+        stationId: 7,
+        auraColor: 0x9b5de5
+      },
+      {
+        stageIndex: 1,
+        careerIdx: 1, // FoundEver CRM India (Aug 2023 – Dec 2025)
+        label: '2023–25 Cloud NOC • FoundEver CRM India',
+        walkPos: [8.8, 0.08, -3.5],
+        lookAtPos: [11, 0.08, -5],
+        stationId: 3,
+        auraColor: 0xf5cb5c
+      },
+      {
+        stageIndex: 2,
+        careerIdx: 0, // Strategic Ventures (Jan 2026 – Present)
+        label: '2026+ DevOps & AI • Strategic Ventures',
+        walkPos: [1.8, 0.08, 2.2],
+        lookAtPos: [0, 0.08, 0],
+        stationId: 1,
+        auraColor: 0x00f5d4
+      }
+    ];
+
+    // =========================================================================
+    // 3. GLOBAL STATE & UI HANDLERS
+    // =========================================================================
+    let activeZoneId = 1;
+    let activeCareerStage = 2;
+    let activeProjectIndex = 0;
+    let activeProjectNodeIndex = 0;
+    let activeCareerIndex = 0;
+    let activeSkillCatIndex = 0;
+    let activeBlueprintIndex = 0;
+    let activeBlueprintNodeIndex = 0;
+
+    let isCinemaMode = false;
+    let isDrawerCollapsed = false;
+    let isFollowAvatar = true;
+    // 2D is the default on phones/tablets. Small devices may enter 3D only in landscape;
+    // laptop/desktop users retain the normal 3D experience in either orientation.
+    const isSmallDevice = () => window.matchMedia('(max-width: 1023px), (pointer: coarse)').matches;
+    const isLandscape = () => window.innerWidth > window.innerHeight;
+    const canUse3DInCurrentOrientation = () => !isSmallDevice() || isLandscape();
+    let is3DMode = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !isSmallDevice();
+
+    let isTurboBuildActive = true;
+    let gitopsSyncPulse = 0;
+    let devsecScanPulse = 0;
+    let gpuInferencePulse = 0;
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => banner.classList.remove('opacity-0'));
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 280);
+      }, 2500);
+    }
+
+    function updateStatusPill(text) {
+      const el = document.getElementById('liveCharacterStatus');
+      if (el) el.textContent = text;
+    }
+
+    function copyToClipboard(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Copy unavailable');
+      }
+    }
+
+    function toggleCinemaMode() {
+      isCinemaMode = !isCinemaMode;
+      const drawer = document.getElementById('inspectorDrawer');
+      const reopenBtn = document.getElementById('reopenDrawerBtn');
+      const camHud = document.getElementById('cameraControlHud');
+      const dock = document.getElementById('bottomZoneDock');
+      const pins = document.getElementById('spatialPinsLayer');
+
+      if (isCinemaMode) {
+        drawer.classList.add('hidden');
+        reopenBtn.classList.add('hidden');
+        camHud.classList.add('sm:hidden');
+        dock.classList.add('hidden');
+        pins.classList.add('hidden');
+        showToast('Unobstructed 3D Viewport');
+      } else {
+        if (!isDrawerCollapsed) drawer.classList.remove('hidden');
+        else reopenBtn.classList.remove('hidden');
+        camHud.classList.remove('sm:hidden');
+        dock.classList.remove('hidden');
+        pins.classList.remove('hidden');
+      }
+    }
+
+    function toggleDrawerCollapse() {
+      isDrawerCollapsed = !isDrawerCollapsed;
+      const drawer = document.getElementById('inspectorDrawer');
+      const reopenBtn = document.getElementById('reopenDrawerBtn');
+      if (isDrawerCollapsed) {
+        drawer.classList.add('translate-x-[115%]');
+        reopenBtn.classList.remove('hidden');
+        reopenBtn.classList.add('flex');
+      } else {
+        drawer.classList.remove('translate-x-[115%]');
+        reopenBtn.classList.add('hidden');
+        reopenBtn.classList.remove('flex');
+      }
+    }
+
+    function toggleFollowAvatar() {
+      isFollowAvatar = !isFollowAvatar;
+      const lbl = document.getElementById('followAvatarLabel');
+      const btn = document.getElementById('followAvatarBtn');
+      if (lbl) lbl.textContent = isFollowAvatar ? 'Camera: Follow Gayathri' : 'Camera: Free Orbit';
+      if (btn) {
+        btn.classList.toggle('border-emeraldBio/40', isFollowAvatar);
+        btn.classList.toggle('bg-emeraldBio/15', isFollowAvatar);
+        btn.classList.toggle('text-emeraldBio', isFollowAvatar);
+      }
+      showToast(isFollowAvatar ? 'Camera tracking Gayathri' : 'Free camera orbit enabled');
+    }
+
+    function resetPanoramicView() {
+      isFollowAvatar = false;
+      const lbl = document.getElementById('followAvatarLabel');
+      if (lbl) lbl.textContent = 'Camera: Free Orbit';
+      if (window.__flyCameraTo) {
+        window.__flyCameraTo([0, 0.8, 0], [0, 17, 23]);
+      }
+      showToast('Campus Panoramic Overview');
+    }
+
+    function setCareerStage(stageIdx) {
+      activeCareerStage = stageIdx;
+      const stage = CAREER_STAGES[stageIdx] || CAREER_STAGES[2];
+      activeCareerIndex = stage.careerIdx;
+
+      document.querySelectorAll('.career-stage-btn').forEach((btn) => {
+        const s = parseInt(btn.dataset.stage, 10);
+        if (s === stageIdx) {
+          btn.className = 'career-stage-btn px-2.5 py-1 rounded-lg font-mono text-[10px] bg-emeraldBio text-obsidian font-semibold transition-all';
+        } else {
+          btn.className = 'career-stage-btn px-2.5 py-1 rounded-lg font-mono text-[10px] text-mutedMist hover:text-ivoryEdge transition-all';
+        }
+      });
+
+      if (window.__commandWalkGayathri) {
+        window.__commandWalkGayathri(stage.walkPos, stage.lookAtPos, stage.auraColor);
+      }
+
+      activeZoneId = stage.stationId;
+      if (isDrawerCollapsed && !isCinemaMode) toggleDrawerCollapse();
+      renderDrawerForZone(stage.stationId);
+      updateStatusPill(stage.label);
+      showToast(`Walking to ${stage.label}`);
+    }
+
+    function toggleViewMode() {
+      if (!is3DMode && !canUse3DInCurrentOrientation()) {
+        showToast('Rotate your phone/tablet to landscape to launch the 3D campus. 2D works in portrait.');
+        return;
+      }
+      is3DMode = !is3DMode;
+      const spatialEl = document.getElementById('spatialViewport');
+      const view2DEl = document.getElementById('structured2DView');
+      const labelEl = document.getElementById('viewModeLabel');
+
+      if (is3DMode) {
+        document.body.classList.remove('mode-2d');
+        document.body.classList.add('mode-3d');
+        spatialEl.classList.remove('hidden');
+        view2DEl.classList.add('hidden');
+        labelEl.textContent = '2D View';
+        if (!window.__threeInitialized) initSpatialThreeEngine();
+        else startRenderLoop();
+      } else {
+        document.body.classList.remove('mode-3d');
+        document.body.classList.add('mode-2d');
+        spatialEl.classList.add('hidden');
+        view2DEl.classList.remove('hidden');
+        labelEl.textContent = '3D View';
+        renderStructured2DPage();
+      }
+    }
+
+    const ZONE_HIGHLIGHTS = {
+      1: [
+        "Manage cloud infrastructure across GCP, AWS, and on-premises environments.",
+        "Deploy applications using GKE, Docker, VMs, and cloud services.",
+        "Work with Cloud SQL, PostgreSQL, networking, IAM, and storage."
+      ],
+
+      2: [
+        "Build reusable CI/CD pipelines using GitHub Actions and Jenkins.",
+        "Optimize backend test execution from 57 minutes to 13 minutes.",
+        "Improve pipeline efficiency through parallel testing and database reuse."
+      ],
+
+      3: [
+        "Manage Kubernetes workloads across GKE and on-premises RKE2.",
+        "Implement GitOps deployments using Argo CD, Helm, and Traefik.",
+        "Configure ingress, rolling deployments, and workload management."
+      ],
+
+      4: [
+        "Integrate SonarQube quality gates into CI/CD pipelines.",
+        "Implement security scanning using Trivy, Bandit, pip-audit, and OWASP.",
+        "Strengthen deployment security with branch protection and OIDC."
+      ],
+
+      5: [
+        "Deploy AI inference workloads using Ollama and Qwen2.5-VL.",
+        "Configure NVIDIA GPU scheduling and Kubernetes Device Plugin.",
+        "Manage AI model storage using NetApp ONTAP, Trident, and GCS."
+      ],
+
+      6: [
+        "Enterprise Application Delivery: CI/CD optimization, parallel testing, and DevSecOps.",
+        "Cloud Infrastructure & Deployment: GCP and AWS infrastructure, container orchestration, and application deployments.",
+        "Containerized & AI Infrastructure: Docker-based applications, Kubernetes GPU scheduling, AI inference, and persistent storage."
+      ],
+
+      7: [
+        "2022–2023: Jenkins, Docker, AWS, and deployment foundations.",
+        "2023–2025: Cloud operations, Terraform, monitoring, and troubleshooting.",
+        "2026–Present: DevOps, DevSecOps, Kubernetes, and AI/MLOps."
+      ]
+    };
+
+    // =========================================================================
+    // 4. INSPECTOR DRAWER CONTENT RENDERERS
+    // =========================================================================
+    function renderDrawerForZone(zoneId) {
+      const station = STATIONS[zoneId] || STATIONS[1];
+      document.getElementById('drawerTag').textContent = station.tag;
+      document.getElementById('drawerTitle').textContent = station.title;
+
+      document.querySelectorAll('.zone-nav-btn').forEach((btn) => {
+        const z = parseInt(btn.dataset.zone, 10);
+        if (z === zoneId) {
+          btn.className = 'zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] bg-emeraldBio text-obsidian font-semibold transition-all shadow-md shadow-emeraldBio/20';
+        } else {
+          btn.className = 'zone-nav-btn shrink-0 px-3 py-2 rounded-xl font-mono text-[11px] text-mutedMist hover:text-ivoryEdge hover:bg-white/5 transition-all';
+        }
+      });
+
+      const body = document.getElementById('drawerBody');
+
+      if (zoneId === 1) {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emeraldBio/35">
+            <div class="font-mono text-[11px] text-emeraldBio">${PERSONAL_INFO.title}</div>
+            <p class="text-ivoryEdge font-medium mt-1.5 leading-relaxed">
+              “${PERSONAL_INFO.tagline}”
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="glass-card rounded-xl p-2.5 text-center">
+              <div class="font-mono text-sm font-bold text-emeraldBio">57m → 13m</div>
+              <div class="text-[10px] text-mutedMist mt-0.5">Backend Tests</div>
+            </div>
+            <div class="glass-card rounded-xl p-2.5 text-center">
+              <div class="font-mono text-sm font-bold text-champagne">57m → ~14m</div>
+              <div class="text-[10px] text-mutedMist mt-0.5">PR Runtime</div>
+            </div>
+            <div class="glass-card rounded-xl p-2.5 text-center">
+              <div class="font-mono text-sm font-bold text-amethyst">-85%</div>
+              <div class="text-[10px] text-mutedMist mt-0.5">CI Cost</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            ${PERSONAL_INFO.summary.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+
+          <div class="p-3 rounded-xl bg-obsidian/75 border border-white/10 space-y-1.5">
+            <div class="font-mono text-[10px] text-champagne uppercase">Verified Achievements</div>
+            <ul class="space-y-1 text-xs text-slate-300">
+              ${ACHIEVEMENTS.map((a) => `<li>• ${a}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="walkToStation(2)" class="px-3.5 py-2 rounded-xl bg-emeraldBio text-obsidian font-semibold text-xs">
+              Walk to CI/CD Lab →
+            </button>
+            <button type="button" onclick="walkToStation(6)" class="px-3.5 py-2 rounded-xl bg-amethyst/20 border border-amethyst/45 text-ivoryEdge font-medium text-xs">
+              6 Case Studies
+            </button>
+            <button type="button" onclick="openResumeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-champagne font-medium text-xs">
+              Download Resume
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <a href="${PERSONAL_INFO.linkedin}" target="_blank" rel="noopener noreferrer" class="text-emeraldBio hover:underline">LinkedIn ↗</a>
+            <a href="${PERSONAL_INFO.github}" target="_blank" rel="noopener noreferrer" class="text-amethyst hover:underline">GitHub (@g3k21) ↗</a>
+            <button type="button" onclick="walkToStation(8)" class="text-champagne hover:underline">Contact →</button>
+          </div>
+        `;
+      } else if (zoneId === 2) {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-champagne/35 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-champagne uppercase">LIVE 3D PIPELINE SIMULATOR</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded ${isTurboBuildActive ? 'bg-emeraldBio/20 text-emeraldBio' : 'bg-white/10 text-mutedMist'}">
+                ${isTurboBuildActive ? 'PARALLEL + DB REUSE (13m)' : 'SEQUENTIAL BASELINE (57m)'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Toggle the live 3D runner simulation to compare parallel sharding and persistent PostgreSQL reuse against sequential execution.
+            </p>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="setBuildSimMode(true)" class="flex-1 py-2 rounded-lg font-mono text-[11px] ${isTurboBuildActive ? 'bg-emeraldBio text-obsidian font-semibold' : 'bg-white/5 text-ivoryEdge border border-white/10'}">
+                Optimized (13m / -85%)
+              </button>
+              <button type="button" onclick="setBuildSimMode(false)" class="flex-1 py-2 rounded-lg font-mono text-[11px] ${!isTurboBuildActive ? 'bg-champagne text-obsidian font-semibold' : 'bg-white/5 text-ivoryEdge border border-white/10'}">
+                Baseline (57m)
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-emeraldBio uppercase">Verified Measurable Outcomes</div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-xs text-ivoryEdge font-bold">77% Reduction in Backend Test Execution</div>
+              <div class="text-xs text-mutedMist mt-0.5">Reduced from 57 minutes to 13 minutes via parallel test sharding and persistent database reuse.</div>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-xs text-ivoryEdge font-bold">~75% Reduction in PR Pipeline Runtime</div>
+              <div class="text-xs text-mutedMist mt-0.5">Reduced from 57 minutes to approximately 14 minutes through workflow optimization.</div>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-xs text-ivoryEdge font-bold">85% Reduction in Monthly CI Costs</div>
+              <div class="text-xs text-mutedMist mt-0.5">Delivered via self-hosted runner right-sizing, caching, and parallel execution efficiency.</div>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <div class="font-mono text-xs text-mutedMist uppercase mb-2">Pipeline Controls Implemented</div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li>• GitHub Actions workflows for backend, frontend, and AI services</li>
+              <li>• Parallel test execution & persistent PostgreSQL database reuse</li>
+              <li>• Branch protection & pull-request approval controls</li>
+              <li>• Rolling deployments and rollback procedures</li>
+            </ul>
+          </div>
+        `;
+      } else if (zoneId === 3) {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emeraldBio/35 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] text-emeraldBio uppercase">ARGO CD GITOPS CONTROLLER</div>
+              <div class="text-xs text-slate-300 mt-0.5">Dispatch declarative Helm reconciliation pulse across GKE & RKE2 nodes.</div>
+            </div>
+            <button type="button" onclick="triggerGitOpsPulse()" class="shrink-0 px-3 py-2 rounded-xl bg-emeraldBio text-obsidian font-mono text-xs font-semibold hover:bg-emeraldBio/90">
+              Trigger Sync
+            </button>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-emeraldBio font-semibold">Multi-Runtime Orchestration</div>
+              <p class="text-slate-300 mt-1">Managed Google Cloud Platform (GCP), GKE, on-premises RKE2, Cloud Run, and VM-based Docker deployments.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-champagne font-semibold">GitOps & Ingress Routing</div>
+              <p class="text-slate-300 mt-1">Implemented declarative GitOps delivery using Argo CD, Helm, Traefik, and Kubernetes Ingress with rolling updates and rollback procedures.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-amethyst font-semibold">Keyless Cloud & DB Identity</div>
+              <p class="text-slate-300 mt-1">Configured GitHub Actions OIDC, GCP Workload Identity Federation, Cloud SQL Auth Proxy, and IAM database authentication.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-ivoryEdge font-semibold">Production Troubleshooting</div>
+              <p class="text-slate-300 mt-1">Resolved Kubernetes readiness probes, ingress routing, DNS, TLS/SSL, container registry rate limits, PostgreSQL connectivity, and IAM issues.</p>
+            </div>
+          </div>
+        `;
+      } else if (zoneId === 4) {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-champagne/35 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] text-champagne uppercase">AUTOMATED SECURITY GATES</div>
+              <div class="text-xs text-slate-300 mt-0.5">Trigger live 3D artifact inspection through SAST, SCA, and container scanners.</div>
+            </div>
+            <button type="button" onclick="triggerDevSecPulse()" class="shrink-0 px-3 py-2 rounded-xl bg-champagne text-obsidian font-mono text-xs font-semibold hover:bg-champagne/90">
+              Run Security Scan
+            </button>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-emeraldBio font-bold">01 // SonarQube Quality Gates</div>
+              <p class="text-slate-300 mt-1">Enforces static code quality and security checks inside CI/CD before merge.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-champagne font-bold">02 // Trivy Container Image Scanning</div>
+              <p class="text-slate-300 mt-1">Scans built Docker images for OS and library vulnerabilities prior to registry promotion.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-amethyst font-bold">03 // Bandit & pip-audit</div>
+              <p class="text-slate-300 mt-1">Performs Python static security analysis and audits Python packages against known CVEs.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-ivoryEdge font-bold">04 // OWASP Dependency-Check & SCA</div>
+              <p class="text-slate-300 mt-1">Software Composition Analysis paired with branch protection, PR approval workflows, and keyless OIDC / WIF authentication.</p>
+            </div>
+          </div>
+        `;
+      } else if (zoneId === 5) {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-amethyst/45 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] text-amethyst uppercase">GPU INFERENCE PIPELINE</div>
+              <div class="text-xs text-slate-300 mt-0.5">Send tensor inference wave across GPU runtime and persistent storage.</div>
+            </div>
+            <button type="button" onclick="triggerGpuPulse()" class="shrink-0 px-3 py-2 rounded-xl bg-amethyst text-ivoryEdge font-mono text-xs font-semibold hover:bg-amethyst/90">
+              Dispatch Inference
+            </button>
+          </div>
+
+          <div class="p-3 rounded-xl bg-obsidian/75 border border-white/10 font-mono text-[11px] text-emeraldBio">
+            Application → API → Model Serving → GPU Runtime → NVIDIA GPU → Persistent Model Storage
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-amethyst font-bold">Model-Serving Workloads</div>
+              <p class="text-slate-300 mt-1">Deployed GPU-backed AI inference workloads using <strong class="text-ivoryEdge">Ollama, Qwen2.5-VL, InsightFace, and faster-whisper</strong>.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-emeraldBio font-bold">Kubernetes GPU Scheduling</div>
+              <p class="text-slate-300 mt-1">Configured NVIDIA GPU runtime and NVIDIA Device Plugin integration for container GPU allocation.</p>
+            </div>
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-champagne font-bold">Enterprise Model & PVC Storage</div>
+              <p class="text-slate-300 mt-1">Provisioned Persistent Volume Claims backed by <strong class="text-ivoryEdge">NetApp ONTAP, Trident, NFS, and Google Cloud Storage (GCS)</strong> model repositories.</p>
+            </div>
+          </div>
+        `;
+      } else if (zoneId === 6) {
+        const proj = PROJECTS[activeProjectIndex] || PROJECTS[0];
+        const node = proj.nodes[activeProjectNodeIndex] || proj.nodes[0];
+
+        body.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            ${PROJECTS.map(
+              (p, idx) => `
+              <button
+                type="button"
+                onclick="selectProjectIn3D(${idx})"
+                class="px-2.5 py-2 rounded-xl font-mono text-[11px] text-left transition-all truncate ${
+                  idx === activeProjectIndex
+                    ? 'bg-emeraldBio text-obsidian font-bold'
+                    : 'bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 border border-white/10'
+                }"
+              >
+                0${idx + 1} ${p.shortName}
+              </button>
+            `
+            ).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emeraldBio/30">
+            <div class="font-mono text-[10px] text-champagne uppercase">${proj.focus}</div>
+            <h3 class="font-display text-lg font-bold text-ivoryEdge mt-0.5">${proj.title}</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${proj.metrics
+                .map(
+                  (m) => `<span class="px-2 py-0.5 rounded bg-emeraldBio/15 border border-emeraldBio/30 font-mono text-[10px] text-emeraldBio">${m}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] text-mutedMist uppercase">Click Architecture Stage to Inspect</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.nodes
+                .map(
+                  (n, nIdx) => `
+                <button
+                  type="button"
+                  onclick="selectProjectNode(${nIdx})"
+                  class="px-2.5 py-1.5 rounded-lg font-mono text-[11px] transition-all ${
+                    nIdx === activeProjectNodeIndex
+                      ? 'bg-champagne text-obsidian font-semibold'
+                      : 'bg-white/5 hover:bg-white/10 text-ivoryEdge border border-white/10'
+                  }"
+                >
+                  ${nIdx + 1}. ${n.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="glass-card rounded-xl p-3 border-l-4 border-l-champagne">
+              <div class="font-mono text-xs text-champagne font-bold">${node.label} — ${node.tools}</div>
+              <p class="text-xs text-slate-300 mt-1">${node.purpose}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <span class="font-mono text-amethyst uppercase font-semibold">Challenge:</span>
+              <p class="text-slate-300 mt-0.5">${proj.problem}</p>
+            </div>
+            <div>
+              <span class="font-mono text-emeraldBio uppercase font-semibold">My Infrastructure & DevOps Implementation:</span>
+              <ul class="mt-1 space-y-1 text-slate-300">
+                ${proj.implementation.map((item) => `<li>• ${item}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      } else if (zoneId === 7) {
+        const job = CAREER_JOURNEY[activeCareerIndex] || CAREER_JOURNEY[0];
+        const skillCat = SKILL_CATEGORIES[activeSkillCatIndex] || SKILL_CATEGORIES[0];
+        const bp = ARCHITECTURE_BLUEPRINTS[activeBlueprintIndex] || ARCHITECTURE_BLUEPRINTS[0];
+        const bpNode = bp.nodes[activeBlueprintNodeIndex] || bp.nodes[0];
+
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] text-emeraldBio uppercase tracking-wider">Career Timeline (5 Years)</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${CAREER_JOURNEY.map(
+                (c, i) => `
+                <button
+                  type="button"
+                  onclick="selectCareerIn3D(${i})"
+                  class="p-2 rounded-xl font-mono text-[10px] text-left transition-all ${
+                    i === activeCareerIndex
+                      ? 'bg-emeraldBio text-obsidian font-bold'
+                      : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
+                  }"
+                >
+                  <div class="truncate">${c.company.split(' ')[0]}</div>
+                  <div class="opacity-80 truncate">${c.period.split('–')[0].trim()}</div>
+                </button>
+              `
+              ).join('')}
+            </div>
+
+            <div class="glass-card rounded-xl p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-display font-bold text-sm text-ivoryEdge">${job.role}</span>
+                <span class="font-mono text-[10px] text-champagne">${job.period}</span>
+              </div>
+              <div class="text-xs text-emeraldBio font-medium">${job.company}</div>
+              <ul class="space-y-1.5 text-xs text-slate-300 max-h-40 overflow-y-auto pr-1">
+                ${job.bullets.map((b) => `<li>• ${b}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] text-champagne uppercase tracking-wider">Engineering Architecture Blueprints</div>
+            <select onchange="selectBlueprintIn3D(this.value)" class="w-full px-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 font-mono text-xs text-ivoryEdge focus:outline-none focus:border-emeraldBio">
+              ${ARCHITECTURE_BLUEPRINTS.map(
+                (b, idx) => `<option value="${idx}" ${idx === activeBlueprintIndex ? 'selected' : ''}>${b.name}</option>`
+              ).join('')}
+            </select>
+            <div class="flex flex-wrap gap-1">
+              ${bp.nodes
+                .map(
+                  (bn, idx) => `
+                <button type="button" onclick="selectBlueprintNode(${idx})" class="px-2 py-1 rounded-lg font-mono text-[10px] ${
+                  idx === activeBlueprintNodeIndex ? 'bg-champagne text-obsidian font-bold' : 'bg-white/5 text-ivoryEdge border border-white/10'
+                }">
+                  ${idx + 1}. ${bn.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+            <div class="p-2.5 rounded-xl bg-obsidian/80 border border-champagne/30 text-xs text-slate-300">
+              <strong class="text-champagne">${bpNode.label}:</strong> ${bpNode.purpose}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 border-l-4 border-l-champagne">
+            <div class="font-mono text-[10px] text-champagne uppercase">Education (${EDUCATION_INFO.period})</div>
+            <div class="font-display font-bold text-xs sm:text-sm text-ivoryEdge mt-0.5">${EDUCATION_INFO.degree}</div>
+            <div class="text-xs text-slate-300">${EDUCATION_INFO.institution}</div>
+            <div class="font-mono text-[11px] text-emeraldBio mt-1">${EDUCATION_INFO.classification} • CGPA: ${EDUCATION_INFO.cgpa}</div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] text-amethyst uppercase tracking-wider">Technical Skills (8 Domains)</div>
+            <div class="flex flex-wrap gap-1">
+              ${SKILL_CATEGORIES.map(
+                (sc, idx) => `
+                <button
+                  type="button"
+                  onclick="selectSkillCatIn3D(${idx})"
+                  class="px-2 py-1 rounded-lg font-mono text-[10px] transition-all ${
+                    idx === activeSkillCatIndex
+                      ? 'bg-amethyst text-ivoryEdge font-semibold'
+                      : 'bg-white/5 hover:bg-white/10 text-mutedMist border border-white/10'
+                  }"
+                >
+                  ${sc.name}
+                </button>
+              `
+              ).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 flex flex-wrap gap-1.5">
+              ${skillCat.items
+                .map(
+                  (item) => `<span class="px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 font-mono text-[11px] text-ivoryEdge">${item}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else if (zoneId === 8) {
+        body.innerHTML = `
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Available for <strong class="text-emeraldBio">DevOps Engineer, Senior DevOps Engineer, DevSecOps Engineer, Cloud Infrastructure Engineer, Platform Engineer, and AI/MLOps Infrastructure Engineer</strong> opportunities.
+          </p>
+
+          <div class="space-y-2 text-xs">
+            <div class="glass-card rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] text-mutedMist">EMAIL</div>
+                <a href="mailto:${PERSONAL_INFO.email}" class="text-ivoryEdge font-medium hover:text-emeraldBio truncate block">${PERSONAL_INFO.email}</a>
+              </div>
+              <button type="button" onclick="copyToClipboard('${PERSONAL_INFO.email}', 'Email copied')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 font-mono text-[10px] text-emeraldBio shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="glass-card rounded-xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-[10px] text-mutedMist">PHONE</div>
+                <a href="tel:+918870149755" class="text-ivoryEdge font-medium hover:text-champagne">${PERSONAL_INFO.phone}</a>
+              </div>
+              <button type="button" onclick="copyToClipboard('${PERSONAL_INFO.phone}', 'Phone copied')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 font-mono text-[10px] text-champagne shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="glass-card rounded-xl p-3">
+              <div class="font-mono text-[10px] text-mutedMist">LOCATION</div>
+              <div class="text-ivoryEdge font-medium">${PERSONAL_INFO.location}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="${PERSONAL_INFO.linkedin}" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 font-mono text-xs text-emeraldBio flex items-center justify-between">
+                <span>LinkedIn</span><span>↗</span>
+              </a>
+              <a href="${PERSONAL_INFO.github}" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 font-mono text-xs text-amethyst flex items-center justify-between">
+                <span>GitHub</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form onsubmit="handleQuickMailto(event)" class="space-y-2.5 pt-2 border-t border-white/10">
+            <div class="font-mono text-[10px] text-champagne uppercase">Direct Email Composer</div>
+            <input id="quickSender" type="text" required placeholder="Your Name / Company" class="w-full px-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 text-xs text-ivoryEdge placeholder-mutedMist focus:outline-none focus:border-emeraldBio" />
+            <textarea id="quickMsg" rows="3" required placeholder="Role opportunity or infrastructure inquiry..." class="w-full px-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 text-xs text-ivoryEdge placeholder-mutedMist focus:outline-none focus:border-emeraldBio"></textarea>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emeraldBio text-obsidian font-semibold text-xs hover:bg-emeraldBio/90">
+                Send Email
+              </button>
+              <button type="button" onclick="openResumeModal()" class="px-3.5 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-xs hover:bg-champagne/90">
+                Resume
+              </button>
+            </div>
+          </form>
+        `;
+      }
+            // Display 3 highlights for Zones 01–07
+      if (ZONE_HIGHLIGHTS[zoneId]) {
+        body.insertAdjacentHTML('beforeend', `
+          <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emeraldBio/30 space-y-3 mt-3">
+            <div class="font-mono text-[10px] text-emeraldBio uppercase tracking-widest">
+              Key Highlights
+            </div>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ${ZONE_HIGHLIGHTS[zoneId].map(point => `
+                <li class="flex gap-2">
+                  <span class="text-emeraldBio shrink-0">▹</span>
+                  <span>${point}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `);
+      }
+    }
+
+    function setBuildSimMode(optimized) {
+      isTurboBuildActive = optimized;
+      renderDrawerForZone(2);
+      showToast(optimized ? 'Simulating Optimized Parallel Pipeline (13m)' : 'Simulating Sequential Pipeline (57m)');
+    }
+
+    function triggerGitOpsPulse() {
+      gitopsSyncPulse = 1.0;
+      showToast('Argo CD Sync Wave Dispatched to GKE & RKE2');
+    }
+
+    function triggerDevSecPulse() {
+      devsecScanPulse = 1.0;
+      showToast('DevSecOps Security Scan Initiated');
+    }
+
+    function triggerGpuPulse() {
+      gpuInferencePulse = 1.0;
+      showToast('GPU Inference Batch Dispatched');
+    }
+
+    function selectProjectIn3D(idx) {
+      activeProjectIndex = idx;
+      activeProjectNodeIndex = 0;
+      const proj = PROJECTS[idx];
+      if (proj && window.__commandWalkGayathri) {
+        window.__commandWalkGayathri(
+          [proj.offset[0], 0.08, proj.offset[2] - 1.9],
+          [proj.offset[0], 0.08, proj.offset[2]],
+          proj.accent
+        );
+      }
+      updateStatusPill(`Inspecting ${proj.shortName}`);
+      renderDrawerForZone(6);
+    }
+
+    function selectProjectNode(nodeIdx) {
+      activeProjectNodeIndex = nodeIdx;
+      renderDrawerForZone(6);
+    }
+
+    function selectCareerIn3D(idx) {
+      activeCareerIndex = idx;
+      renderDrawerForZone(7);
+    }
+
+    function selectSkillCatIn3D(idx) {
+      activeSkillCatIndex = idx;
+      renderDrawerForZone(7);
+    }
+
+    function selectBlueprintIn3D(idx) {
+      activeBlueprintIndex = parseInt(idx, 10) || 0;
+      activeBlueprintNodeIndex = 0;
+      renderDrawerForZone(7);
+    }
+
+    function selectBlueprintNode(idx) {
+      activeBlueprintNodeIndex = idx;
+      renderDrawerForZone(7);
+    }
+
+    function handleQuickMailto(e) {
+      e.preventDefault();
+      const sender = document.getElementById('quickSender').value.trim();
+      const msg = document.getElementById('quickMsg').value.trim();
+      const subject = encodeURIComponent(`[Portfolio Inquiry] From ${sender}`);
+      const body = encodeURIComponent(`Hello Gayathri,\n\n${msg}\n\nBest regards,\n${sender}`);
+      window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+      showToast('Opening email client...');
+    }
+
+    function openResumeModal() {
+      const m = document.getElementById('resumeModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeResumeModal() {
+      const m = document.getElementById('resumeModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function downloadResumeFile() {
+      const content = document.getElementById('resumePrintableArea').innerHTML;
+      const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Gayathri_K_DevOps_Resume</title><style>body{font-family:Arial,sans-serif;color:#111827;max-width:850px;margin:24px auto;padding:0 20px;line-height:1.45;font-size:13px;}h1{margin:0 0 4px 0;font-size:22px;}h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-top:16px;}ul{margin:6px 0;padding-left:18px;}li{margin-bottom:4px;}</style></head><body>${content}</body></html>`;
+      const blob = new Blob([doc], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Gayathri_K_DevOps_Resume.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Resume downloaded');
+    }
+
+    // =========================================================================
+    // 5. STRUCTURED 2D FALLBACK VIEW RENDERER
+    // =========================================================================
+    function renderStructured2DPage() {
+      const container = document.getElementById('structured2DView');
+      container.innerHTML = `
+        <section class="glass-panel rounded-2xl p-6 sm:p-8 space-y-4">
+          <div class="font-mono text-xs text-emeraldBio">${PERSONAL_INFO.title} • ${PERSONAL_INFO.experienceYears}</div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-ivoryEdge">${PERSONAL_INFO.name}</h1>
+          <p class="text-lg text-slate-300">“${PERSONAL_INFO.tagline}”</p>
+          <div class="motion-cloud-wrap parallax-scene" data-parallax="0.16" aria-label="Animated cloud infrastructure illustration">
+            <div class="cloud-chip c1">KUBERNETES</div><div class="cloud-chip c2">DOCKER</div><div class="cloud-chip c3">TERRAFORM</div>
+            <div class="cloud-orbit"></div><div class="motion-cloud"></div>
+          </div>
+          <div class="space-y-2 text-sm text-slate-300 leading-relaxed pt-2">
+            ${PERSONAL_INFO.summary.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="toggleViewMode()" class="px-4 py-2.5 rounded-xl bg-emeraldBio text-obsidian font-semibold text-xs">Launch Interactive 3D Campus</button>
+            <button type="button" onclick="openResumeModal()" class="px-4 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-xs">Download Resume</button>
+            <a href="${PERSONAL_INFO.linkedin}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-ivoryEdge">LinkedIn ↗</a>
+            <a href="${PERSONAL_INFO.github}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-ivoryEdge">GitHub ↗</a>
+          </div>
+        </section>
+
+        <section class="glass-panel rounded-2xl p-6 space-y-4 reveal-on-scroll" id="pipelineLab">
+          <div class="font-mono text-xs text-emeraldBio">INTERACTIVE WORKFLOW • CI/CD</div>
+          <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-2xl font-bold text-ivoryEdge">CI/CD Control Center</h2><button class="lab-action" type="button" id="runPipelineBtn" onclick="runDemoPipeline()">▶ Run pipeline</button></div>
+          <div class="pipeline-track" id="pipelineSteps"><div class="pipeline-step">01<br>Git Push</div><div class="pipeline-step">02<br>Build & Test</div><div class="pipeline-step">03<br>Security Scan</div><div class="pipeline-step">04<br>Registry</div><div class="pipeline-step">05<br>Deploy</div></div>
+          <div class="lab-detail" id="pipelineLog" aria-live="polite">Ready. Run the demo to watch a sample commit move through build, tests, security checks, image publishing and deployment.</div>
+          <p class="text-xs text-slate-400">Demonstration only — stages and outcomes are simulated in the browser, not connected to a live repository or deployment.</p>
+        </section>
+
+        <section class="glass-panel rounded-2xl p-6 space-y-4 reveal-on-scroll" id="gpuLab">
+          <div class="font-mono text-xs text-amethyst">AI / MLOPS • GPU COMPUTE</div>
+          <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-2xl font-bold text-ivoryEdge">GPU Inference Lab</h2><div class="flex flex-wrap gap-2"><select id="gpuWorkload" class="lab-action bg-slate-950"><option value="vision">Vision inference</option><option value="text">Text generation</option><option value="batch">Batch processing</option></select><button class="lab-action" type="button" onclick="simulateGpuWorkload()">Run workload</button></div></div>
+          <div class="gpu-panel rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center"><div class="text-center"><div class="text-xs font-mono text-slate-400 mb-2">REQUEST STREAM</div><div class="gpu-data"></div><div class="gpu-data mt-2"></div><div class="gpu-data mt-2"></div><p id="gpuRequestLabel" class="text-xs text-slate-400 mt-3">Waiting for workload</p></div><div class="gpu-core">NVIDIA<br>GPU</div><div class="text-center"><div class="text-xs font-mono text-slate-400 mb-2">INFERENCE OUTPUT</div><div id="gpuModelLabel" class="text-sm text-purple-200">Ollama • Qwen2.5-VL</div><div class="gpu-data mt-3"></div><p id="gpuLatency" class="text-xs text-slate-400 mt-3">Latency: —</p></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><div class="flex justify-between text-xs mb-2"><span class="text-slate-400">Illustrative GPU utilization</span><strong id="gpuUtilText" class="text-purple-200">0%</strong></div><div class="meter-track"><div id="gpuUtilBar" class="meter-fill"></div></div></div><div><div class="flex justify-between text-xs mb-2"><span class="text-slate-400">Illustrative memory usage</span><strong id="gpuMemText" class="text-purple-200">0 / 24 GB</strong></div><div class="meter-track"><div id="gpuMemBar" class="meter-fill"></div></div></div></div>
+          <p class="text-xs text-slate-400">All utilization, memory and latency values are illustrative demo values. This page does not connect to or report live GPU telemetry.</p>
+        </section>
+
+        <section class="glass-panel rounded-2xl p-6 space-y-4 reveal-on-scroll" id="architectureLab">
+          <div class="font-mono text-xs text-emeraldBio">CLICK TO EXPLORE • CLOUD ARCHITECTURE</div><h2 class="font-display text-2xl font-bold text-ivoryEdge">Cloud Architecture Explorer</h2>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Architecture components"><button class="lab-node" aria-pressed="true" onclick="showArchitectureNode('cloud',this)">☁ Cloud</button><button class="lab-node" aria-pressed="false" onclick="showArchitectureNode('kubernetes',this)">◈ Kubernetes</button><button class="lab-node" aria-pressed="false" onclick="showArchitectureNode('delivery',this)">⇢ CI/CD</button><button class="lab-node" aria-pressed="false" onclick="showArchitectureNode('security',this)">⬡ Security</button><button class="lab-node" aria-pressed="false" onclick="showArchitectureNode('observability',this)">◎ Observability</button></div>
+          <div class="lab-detail" id="architectureDetail" aria-live="polite"><strong class="text-emerald-200">Cloud foundation</strong><br>Cloud infrastructure provides the base for networking, identity, compute, storage and managed services across AWS and GCP.</div>
+          <p class="text-xs text-slate-400">Conceptual architecture explorer based on technologies and areas of work listed in this portfolio.</p>
+        </section>
+
+        <section class="glass-panel rounded-2xl p-6 space-y-4 reveal-on-scroll" id="kubernetesLab">
+          <div class="font-mono text-xs text-emeraldBio">INTERACTIVE CLUSTER • KUBERNETES</div><div class="flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-2xl font-bold text-ivoryEdge">Kubernetes Cluster Simulator</h2><div class="flex gap-2"><button class="lab-action" type="button" onclick="scaleDemoPods(-1)">− Scale</button><button class="lab-action" type="button" onclick="scaleDemoPods(1)">+ Scale</button></div></div>
+          <div class="flex flex-wrap items-center gap-3"><span class="text-xs text-slate-400">Deployment: web-frontend</span><span id="podCountLabel" class="text-xs text-emerald-200">2 / 5 pods ready</span><span class="text-xs text-slate-500">Demo cluster</span></div><div id="podGrid" class="flex flex-wrap gap-3" aria-live="polite"><div class="pod">pod-1</div><div class="pod">pod-2</div></div><div id="clusterMessage" class="lab-detail">Deployment is healthy. Use the scale controls to simulate changing the replica count.</div>
+        </section>
+
+        <section class="glass-panel rounded-2xl p-6 space-y-4 reveal-on-scroll" id="terminalLab">
+          <div class="font-mono text-xs text-emeraldBio">SAFE COMMAND PLAYGROUND • SIMULATED TERMINAL</div><h2 class="font-display text-2xl font-bold text-ivoryEdge">DevOps Terminal</h2><div class="flex flex-wrap gap-2"><button class="lab-action" onclick="runTerminalDemo('kubectl')" type="button">kubectl get pods</button><button class="lab-action" onclick="runTerminalDemo('docker')" type="button">docker ps</button><button class="lab-action" onclick="runTerminalDemo('terraform')" type="button">terraform plan</button><button class="lab-action" onclick="runTerminalDemo('pipeline')" type="button">pipeline status</button></div><div id="terminalOutput" class="terminal-output" role="status" aria-live="polite">$ Select a command above to view a sample output.
+This is a simulated terminal; no commands are executed on a real system.</div>
+        </section>
+
+        <section class="space-y-4 reveal-on-scroll">
+          <h2 class="font-display text-2xl font-bold text-ivoryEdge">Verified Achievements</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${ACHIEVEMENTS.map((a) => `<div class="glass-card rounded-xl p-4 text-sm text-slate-200 flex items-start gap-2.5"><span class="text-emeraldBio font-bold">✓</span><span>${a}</span></div>`).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="font-display text-2xl font-bold text-ivoryEdge">Career Journey</h2>
+          <div class="space-y-4">
+            ${CAREER_JOURNEY.map(
+              (c) => `
+              <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <div>
+                    <h3 class="font-display text-lg font-bold text-ivoryEdge">${c.role}</h3>
+                    <p class="text-sm text-emeraldBio">${c.company}</p>
+                  </div>
+                  <span class="font-mono text-xs text-champagne">${c.period}</span>
+                </div>
+                <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
+                  ${c.bullets.map((b) => `<li>• ${b}</li>`).join('')}
+                </ul>
+              </div>
+            `
+            ).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="font-display text-2xl font-bold text-ivoryEdge">Engineering Work & Infrastructure Projects</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${PROJECTS.map(
+              (p) => `
+              <div class="glass-card rounded-2xl p-6 space-y-3">
+                <div class="font-mono text-xs text-champagne">${p.focus}</div>
+                <h3 class="font-display text-xl font-bold text-ivoryEdge">${p.title}</h3>
+                <p class="text-sm text-slate-300">${p.problem}</p>
+                <div class="p-2.5 rounded-lg bg-obsidian/80 font-mono text-xs text-emeraldBio">
+                  ${p.nodes.map((n) => n.label).join(' → ')}
+                </div>
+                <ul class="space-y-1 text-xs text-slate-300">
+                  ${p.implementation.map((i) => `<li>• ${i}</li>`).join('')}
+                </ul>
+              </div>
+            `
+            ).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="font-display text-2xl font-bold text-ivoryEdge">Technical Skills</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${SKILL_CATEGORIES.map(
+              (sc) => `
+              <div class="glass-card rounded-xl p-4">
+                <h3 class="font-display font-bold text-sm text-ivoryEdge mb-2">${sc.name}</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sc.items.map((it) => `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[11px] text-slate-200">${it}</span>`).join('')}
+                </div>
+              </div>
+            `
+            ).join('')}
+          </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs text-champagne">${EDUCATION_INFO.period}</div>
+            <h2 class="font-display text-xl font-bold text-ivoryEdge">${EDUCATION_INFO.degree}</h2>
+            <p class="text-sm text-slate-300">${EDUCATION_INFO.institution}</p>
+          </div>
+          <div class="font-mono text-sm text-emeraldBio font-bold">${EDUCATION_INFO.classification} • CGPA: ${EDUCATION_INFO.cgpa}</div>
+        </section>
+      `;
+      initPortfolioMotion();
+    }
+
+    // =========================================================================
+    // Motion interactions shared by the 2D portfolio and 3D campus
+    // =========================================================================
+    // Browser-only interactive portfolio demonstrations. No live infrastructure is contacted.
+    const architectureInfo = {
+      cloud: '<strong class="text-emerald-200">Cloud foundation</strong><br>AWS and GCP services provide networking, identity, compute, storage and managed platform capabilities.',
+      kubernetes: '<strong class="text-emerald-200">Container orchestration</strong><br>Kubernetes and GKE manage workloads, service discovery, rollout strategies, resource requests and autoscaling.',
+      delivery: '<strong class="text-emerald-200">Automated delivery</strong><br>GitHub Actions and Jenkins workflows build, test, scan, publish container images and deploy application releases.',
+      security: '<strong class="text-emerald-200">DevSecOps controls</strong><br>Pipeline checks include code quality, dependency and vulnerability scanning, secret detection and configuration validation.',
+      observability: '<strong class="text-emerald-200">Operations & observability</strong><br>Logs, metrics, dashboards and alerting help teams investigate failures and maintain reliable services.'
+    };
+    function showArchitectureNode(key, button) {
+      const panel=document.getElementById('architectureDetail'); if(panel) panel.innerHTML=architectureInfo[key]||architectureInfo.cloud;
+      const group=button&&button.parentElement; if(group) group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    }
+    let pipelineTimer=null;
+    function runDemoPipeline(){
+      const steps=[...document.querySelectorAll('#pipelineSteps .pipeline-step')],log=document.getElementById('pipelineLog'),btn=document.getElementById('runPipelineBtn');
+      if(!steps.length||!log||!btn)return; if(pipelineTimer)clearInterval(pipelineTimer);
+      steps.forEach(x=>x.classList.remove('is-running','is-done','is-failed')); let i=0; btn.disabled=true; btn.textContent='Running…'; log.textContent='Starting demo run • commit 8f3a2c1';
+      const messages=['Commit received • source checkout complete.','Build completed • unit tests passed.','Security checks completed • no demo blockers found.','Container image published • registry tag demo-latest.','Deployment rolled out • health checks passed.'];
+      pipelineTimer=setInterval(()=>{if(i>0)steps[i-1].classList.replace('is-running','is-done'); if(i<steps.length){steps[i].classList.add('is-running');log.textContent=messages[i];i++;}else{clearInterval(pipelineTimer);pipelineTimer=null;btn.disabled=false;btn.textContent='↻ Run again';log.textContent='✓ Demo pipeline completed successfully. This is a simulated run; no repository, registry or cluster was contacted.';}},850);
+    }
+    let demoPodCount=2;
+    function scaleDemoPods(delta){demoPodCount=Math.max(1,Math.min(5,demoPodCount+delta));const grid=document.getElementById('podGrid'),label=document.getElementById('podCountLabel'),msg=document.getElementById('clusterMessage');if(!grid)return;grid.innerHTML=Array.from({length:demoPodCount},(_,i)=>`<div class="pod">pod-${i+1}</div>`).join('');if(label)label.textContent=`${demoPodCount} / 5 pods ready`;if(msg)msg.textContent=`Replica count adjusted to ${demoPodCount}. All ${demoPodCount} demo pods are Ready; this does not change a real Kubernetes cluster.`;}
+    function simulateGpuWorkload(){const kind=document.getElementById('gpuWorkload')?.value||'vision';const presets={vision:{model:'Ollama • Qwen2.5-VL',util:78,mem:17.2,latency:'420 ms',request:'Image + prompt batch accepted'},text:{model:'LLM text generation',util:64,mem:13.6,latency:'185 ms',request:'Prompt tokens queued'},batch:{model:'Batch inference worker',util:91,mem:21.4,latency:'1.2 s / batch',request:'Batch workload dispatched'}};const v=presets[kind];document.getElementById('gpuModelLabel').textContent=v.model;document.getElementById('gpuRequestLabel').textContent=v.request;document.getElementById('gpuLatency').textContent='Demo latency: '+v.latency;document.getElementById('gpuUtilText').textContent=v.util+'%';document.getElementById('gpuMemText').textContent=v.mem+' / 24 GB';document.getElementById('gpuUtilBar').style.width=v.util+'%';document.getElementById('gpuMemBar').style.width=(v.mem/24*100)+'%';}
+    const terminalSamples={
+      kubectl:`$ kubectl get pods -n application
+NAME                         READY   STATUS    RESTARTS
+web-frontend-7c8d9f         1/1     Running   0
+api-backend-6d4c8b          1/1     Running   0
+worker-5f9b7d               1/1     Running   0
+
+# Sample output only — no cluster connection.`,
+      docker:`$ docker ps
+CONTAINER ID   IMAGE                 STATUS
+a12bc34de567  app-frontend:demo     Up 12 minutes
+f98ed76cb543  app-backend:demo      Up 12 minutes
+
+# Sample output only — no Docker daemon connection.`,
+      terraform:`$ terraform plan
+Plan: 2 to add, 1 to change, 0 to destroy.
+
+Resources: network module and service account updates.
+
+# Illustrative plan only — no state was read and nothing was applied.`,
+      pipeline:`$ pipeline status
+Build          PASSED
+Unit tests     PASSED
+Security scan  PASSED
+Image publish  PASSED
+Deployment     SUCCEEDED
+
+# Simulated status — not a live CI/CD system.`
+    };
+    function runTerminalDemo(command){const out=document.getElementById('terminalOutput');if(out)out.textContent=terminalSamples[command]||'Command not available in this safe demo.';}
+
+    function initPortfolioMotion() {
+      const root = document.getElementById('structured2DView');
+      if (root) {
+        root.querySelectorAll('section').forEach((el) => el.classList.add('reveal-on-scroll'));
+        root.querySelectorAll('.glass-card').forEach((el) => el.classList.add('motion-card'));
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          }), { threshold: 0.12 });
+          root.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+        } else root.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-visible'));
+        root.querySelectorAll('.motion-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const r = card.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+            card.style.transform = `perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*8}deg) translateY(-3px)`;
+          });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+      }
+    }
+
+    // Lightweight cursor particle trail; automatically disabled for reduced motion/touch.
+    (function initCursorTrail(){
+      const canvas=document.getElementById('cursorParticles'); if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer:fine)').matches) return;
+      const ctx=canvas.getContext('2d'); let w=0,h=0,particles=[];
+      const resize=()=>{w=canvas.width=window.innerWidth*devicePixelRatio;h=canvas.height=window.innerHeight*devicePixelRatio;canvas.style.width=window.innerWidth+'px';canvas.style.height=window.innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+      resize();window.addEventListener('resize',resize,{passive:true});
+      window.addEventListener('pointermove',(e)=>{for(let i=0;i<2;i++)particles.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,life:1,r:1+Math.random()*2})},{passive:true});
+      function draw(){ctx.clearRect(0,0,window.innerWidth,window.innerHeight);particles=particles.filter(p=>p.life>0.04);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life*=.94;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fillStyle=`rgba(0,245,212,${p.life*.55})`;ctx.fill()});requestAnimationFrame(draw)}draw();
+    })();
+
+    // Parallax depth for layered hero visuals while scrolling.
+    window.addEventListener('scroll',()=>{document.querySelectorAll('[data-parallax]').forEach(el=>{const speed=Number(el.dataset.parallax)||.1;el.style.setProperty('--parallax-y',`${window.scrollY*speed*-0.12}px`)})},{passive:true});
+
+    // =========================================================================
+    // 6. FULL-VIEWPORT THREE.JS BASALT CAMPUS & WALKABLE 3D GAYATHRI K
+    // =========================================================================
+    let scene, camera, renderer, animFrameId;
+    const interactiveMeshes = [];
+    const pinElements = [];
+
+    // Camera Rig State
+    const camState = {
+      target: new THREE.Vector3(1.8, 1.35, 2.2),
+      desiredTarget: new THREE.Vector3(1.8, 1.35, 2.2),
+      spherical: new THREE.Spherical(11.5, 1.15, 0.25),
+      desiredSpherical: new THREE.Spherical(11.5, 1.15, 0.25),
+      isFlying: false
+    };
+
+    // Grounded, Articulated, Walkable Gayathri K State
+    const characterState = {
+      root: null,
+      pelvis: null,
+      torsoGroup: null,
+      headGroup: null,
+      leftHip: null,
+      leftKnee: null,
+      rightHip: null,
+      rightKnee: null,
+      leftShoulder: null,
+      leftElbow: null,
+      rightShoulder: null,
+      rightElbow: null,
+      scanBeam: null,
+      auraRing: null,
+      waypointMarker: null,
+      pos: new THREE.Vector3(1.8, 0.08, 2.2),
+      desiredPos: new THREE.Vector3(1.8, 0.08, 2.2),
+      lookTarget: new THREE.Vector3(0, 0.08, 0),
+      heading: Math.PI,
+      walkPhase: 0,
+      isWalking: false,
+      greetTimer: 0
+    };
+
+    function walkToStation(zoneId) {
+      activeZoneId = zoneId;
+      const station = STATIONS[zoneId] || STATIONS[1];
+
+      if (isDrawerCollapsed && !isCinemaMode) {
+        toggleDrawerCollapse();
+      }
+
+      renderDrawerForZone(zoneId);
+      updateStatusPill(station.statusText);
+
+      if (window.__commandWalkGayathri) {
+        window.__commandWalkGayathri(station.walkPos, station.hardwarePos, 0x00f5d4);
+      }
+      if (!isFollowAvatar && window.__flyCameraTo) {
+        window.__flyCameraTo(station.hardwarePos, station.camOffset);
+      }
+    }
+
+    window.__commandWalkGayathri = function (walkPosArr, lookHardwareArr, auraHex = 0x00f5d4) {
+      characterState.desiredPos.set(walkPosArr[0], 0.08, walkPosArr[2]);
+      if (lookHardwareArr) {
+        characterState.lookTarget.set(lookHardwareArr[0], 0.08, lookHardwareArr[2]);
+      }
+      if (characterState.waypointMarker) {
+        characterState.waypointMarker.position.set(walkPosArr[0], 0.095, walkPosArr[2]);
+        characterState.waypointMarker.visible = true;
+      }
+      if (characterState.auraRing && auraHex) {
+        characterState.auraRing.material.color.setHex(auraHex);
+      }
+    };
+
+    window.__flyCameraTo = function (targetArr, camPosArr) {
+      const tVec = new THREE.Vector3(...targetArr);
+      const cVec = new THREE.Vector3(...camPosArr);
+      const offset = cVec.clone().sub(tVec);
+      camState.desiredTarget.copy(tVec);
+      camState.desiredSpherical.setFromVector3(offset);
+      camState.isFlying = true;
+    };
+
+    function buildGroundedGayathriCharacter(sceneRef) {
+      const root = new THREE.Group();
+
+      // Refined Corporate & Natural Materials
+      const blazerMat = new THREE.MeshStandardMaterial({ color: 0x141926, metalness: 0.22, roughness: 0.52 });
+      const trouserMat = new THREE.MeshStandardMaterial({ color: 0x111520, metalness: 0.18, roughness: 0.58 });
+      const ivorySilkMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.08, roughness: 0.38 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xa9714b, metalness: 0.06, roughness: 0.55 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x12131a, metalness: 0.2, roughness: 0.42 });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf5cb5c,
+        emissive: 0xf5cb5c,
+        emissiveIntensity: 0.35,
+        metalness: 0.85,
+        roughness: 0.2
+      });
+      const tealGlowMat = new THREE.MeshBasicMaterial({ color: 0x00f5d4 });
+      const amethystGlowMat = new THREE.MeshBasicMaterial({ color: 0x9b5de5 });
+
+      // Grounded Presence Aura Ring (flush on floor y=0.01)
+      const auraRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.42, 0.52, 48),
+        new THREE.MeshBasicMaterial({ color: 0x00f5d4, side: THREE.DoubleSide })
+      );
+      auraRing.rotation.x = -Math.PI / 2;
+      auraRing.position.y = 0.01;
+      root.add(auraRing);
+
+      // Pelvis Pivot (y = 0.92 above sole)
+      const pelvis = new THREE.Group();
+      pelvis.position.set(0, 0.92, 0);
+      root.add(pelvis);
+
+      const hipBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.155, 0.16, 20), blazerMat);
+      pelvis.add(hipBlock);
+
+      // Helper to build Articulated Left/Right Legs with Knee & Heel
+      function createArticulatedLeg(xOffset) {
+        const hipPivot = new THREE.Group();
+        hipPivot.position.set(xOffset, -0.04, 0);
+
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.058, 0.42, 16), trouserMat);
+        thigh.position.set(0, -0.21, 0);
+        hipPivot.add(thigh);
+
+        const kneePivot = new THREE.Group();
+        kneePivot.position.set(0, -0.42, 0);
+        hipPivot.add(kneePivot);
+
+        const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.40, 16), trouserMat);
+        shin.position.set(0, -0.20, 0);
+        kneePivot.add(shin);
+
+        // Sleek Block-Heel Shoe planted at y = -0.46 relative to knee (sole at world y = 0.08)
+        const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.19), blazerMat);
+        shoeUpper.position.set(0, -0.42, 0.035);
+        kneePivot.add(shoeUpper);
+
+        const heelBlock = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, 0.045), blazerMat);
+        heelBlock.position.set(0, -0.44, -0.035);
+        kneePivot.add(heelBlock);
+
+        return { hipPivot, kneePivot };
+      }
+
+      const leftLeg = createArticulatedLeg(-0.085);
+      const rightLeg = createArticulatedLeg(0.085);
+      pelvis.add(leftLeg.hipPivot);
+      pelvis.add(rightLeg.hipPivot);
+
+      // Upper Torso & Tailored Obsidian-Navy Blazer
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.08, 0);
+      pelvis.add(torsoGroup);
+
+      const jacketTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.14, 0.50, 22), blazerMat);
+      jacketTorso.position.set(0, 0.25, 0);
+      torsoGroup.add(jacketTorso);
+
+      // Crisp Ivory-Silk Shell Top
+      const ivoryShell = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.08, 0.42, 16), ivorySilkMat);
+      ivoryShell.position.set(0, 0.27, 0.082);
+      torsoGroup.add(ivoryShell);
+
+      // Tailored Blazer Lapels & Champagne Gold Lapel Pin
+      const leftLapel = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.28, 0.025), blazerMat);
+      leftLapel.position.set(-0.075, 0.34, 0.13);
+      leftLapel.rotation.z = -0.18;
+      torsoGroup.add(leftLapel);
+
+      const rightLapel = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.28, 0.025), blazerMat);
+      rightLapel.position.set(0.075, 0.34, 0.13);
+      rightLapel.rotation.z = 0.18;
+      torsoGroup.add(rightLapel);
+
+      const lapelPin = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), goldMat);
+      lapelPin.position.set(-0.085, 0.40, 0.15);
+      torsoGroup.add(lapelPin);
+
+      // Sculpted Head, Glasses, Expressive Eyes & Sleek Low Bun with Gold Hairpin
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.54, 0);
+      torsoGroup.add(headGroup);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.11, 16), skinMat);
+      neck.position.set(0, 0.04, 0);
+      headGroup.add(neck);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 24), skinMat);
+      head.scale.set(0.94, 1.06, 0.98);
+      head.position.set(0, 0.19, 0.01);
+      headGroup.add(head);
+
+      // Sleek Jet-Black Hair Crown & Low Bun + Gold Hairpin
+      const hairCrown = new THREE.Mesh(
+        new THREE.SphereGeometry(0.154, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      );
+      hairCrown.position.set(0, 0.205, -0.01);
+      hairCrown.rotation.x = -0.18;
+      headGroup.add(hairCrown);
+
+      const lowBun = new THREE.Mesh(new THREE.SphereGeometry(0.082, 18, 18), hairMat);
+      lowBun.position.set(0, 0.145, -0.155);
+      headGroup.add(lowBun);
+
+      const goldHairPin = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, 0.012), goldMat);
+      goldHairPin.position.set(0, 0.165, -0.19);
+      goldHairPin.rotation.z = 0.28;
+      headGroup.add(goldHairPin);
+
+      // Expressive Eyes & Subtle Smile
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0b0d14 });
+      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 10), eyeMat);
+      leftEye.position.set(-0.048, 0.195, 0.14);
+      headGroup.add(leftEye);
+
+      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 10), eyeMat);
+      rightEye.position.set(0.048, 0.195, 0.14);
+      headGroup.add(rightEye);
+
+      const smileArc = new THREE.Mesh(
+        new THREE.TorusGeometry(0.026, 0.005, 8, 16, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0x7a3e2e })
+      );
+      smileArc.position.set(0, 0.14, 0.142);
+      smileArc.rotation.z = Math.PI;
+      headGroup.add(smileArc);
+
+      // Architectural Dark-Framed Glasses
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x090b10, metalness: 0.85, roughness: 0.2 });
+      const leftLensFrame = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.006, 10, 24), frameMat);
+      leftLensFrame.position.set(-0.05, 0.195, 0.148);
+      headGroup.add(leftLensFrame);
+
+      const rightLensFrame = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.006, 10, 24), frameMat);
+      rightLensFrame.position.set(0.05, 0.195, 0.148);
+      headGroup.add(rightLensFrame);
+
+      const glassesBridge = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.007, 0.007), frameMat);
+      glassesBridge.position.set(0, 0.198, 0.15);
+      headGroup.add(glassesBridge);
+
+      // Left Arm Holding Slim Holographic Engineering Tablet
+      const leftShoulder = new THREE.Group();
+      leftShoulder.position.set(-0.20, 0.45, 0);
+      torsoGroup.add(leftShoulder);
+
+      const leftUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.27, 14), blazerMat);
+      leftUpperArm.position.set(0, -0.13, 0.04);
+      leftUpperArm.rotation.x = -0.35;
+      leftShoulder.add(leftUpperArm);
+
+      const leftElbow = new THREE.Group();
+      leftElbow.position.set(0, -0.25, 0.10);
+      leftShoulder.add(leftElbow);
+
+      const leftForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.034, 0.24, 14), blazerMat);
+      leftForearm.position.set(0.04, -0.05, 0.11);
+      leftForearm.rotation.x = -1.15;
+      leftForearm.rotation.z = -0.25;
+      leftElbow.add(leftForearm);
+
+      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), skinMat);
+      leftHand.position.set(0.08, -0.09, 0.22);
+      leftElbow.add(leftHand);
+
+      // Slim Holographic Tablet in Left Hand
+      const tabletGroup = new THREE.Group();
+      tabletGroup.position.set(0.11, -0.07, 0.26);
+      tabletGroup.rotation.set(-0.42, 0.15, -0.1);
+      leftElbow.add(tabletGroup);
+
+      const tabletChassis = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.014, 0.20),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.2 })
+      );
+      tabletGroup.add(tabletChassis);
+
+      const tabletScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.25, 0.17),
+        tealGlowMat
+      );
+      tabletScreen.rotation.x = -Math.PI / 2;
+      tabletScreen.position.y = 0.009;
+      tabletGroup.add(tabletScreen);
+
+      const tabletAccentBar = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.22, 0.03),
+        amethystGlowMat
+      );
+      tabletAccentBar.rotation.x = -Math.PI / 2;
+      tabletAccentBar.position.set(0, 0.01, -0.04);
+      tabletGroup.add(tabletAccentBar);
+
+      // Diagnostic Scan Beam Projected from Tablet onto Active Station
+      const scanBeam = new THREE.Mesh(
+        new THREE.ConeGeometry(0.22, 1.35, 20, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0x00f5d4,
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.DoubleSide
+        })
+      );
+      scanBeam.position.set(0, 0.55, 0.38);
+      scanBeam.rotation.x = Math.PI * 0.62;
+      tabletGroup.add(scanBeam);
+
+      // Right Arm with Glowing Emerald Smartwatch & Interactive Gesture
+      const rightShoulder = new THREE.Group();
+      rightShoulder.position.set(0.20, 0.45, 0);
+      torsoGroup.add(rightShoulder);
+
+      const rightUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.27, 14), blazerMat);
+      rightUpperArm.position.set(0, -0.13, 0);
+      rightShoulder.add(rightUpperArm);
+
+      const rightElbow = new THREE.Group();
+      rightElbow.position.set(0, -0.26, 0);
+      rightShoulder.add(rightElbow);
+
+      const rightForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.034, 0.24, 14), blazerMat);
+      rightForearm.position.set(0, -0.11, 0.03);
+      rightForearm.rotation.x = -0.25;
+      rightElbow.add(rightForearm);
+
+      const smartwatch = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.008, 10, 20), tealGlowMat);
+      smartwatch.position.set(0, -0.19, 0.05);
+      smartwatch.rotation.x = Math.PI / 2;
+      rightElbow.add(smartwatch);
+
+      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), skinMat);
+      rightHand.position.set(0, -0.23, 0.06);
+      rightElbow.add(rightHand);
+
+      // Invisible Raycast Hitbox for Clicking Directly on Gayathri
+      const characterHitbox = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, 1.75, 12),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      characterHitbox.position.set(0, 0.88, 0);
+      root.add(characterHitbox);
+
+      root.position.copy(characterState.pos);
+      sceneRef.add(root);
+
+      // Ground Waypoint Target Indicator Ring
+      const waypointMarker = new THREE.Mesh(
+        new THREE.RingGeometry(0.28, 0.38, 36),
+        new THREE.MeshBasicMaterial({ color: 0x00f5d4, side: THREE.DoubleSide })
+      );
+      waypointMarker.rotation.x = -Math.PI / 2;
+      waypointMarker.position.set(1.8, 0.095, 2.2);
+      waypointMarker.visible = false;
+      sceneRef.add(waypointMarker);
+
+      characterState.root = root;
+      characterState.pelvis = pelvis;
+      characterState.torsoGroup = torsoGroup;
+      characterState.headGroup = headGroup;
+      characterState.leftHip = leftLeg.hipPivot;
+      characterState.leftKnee = leftLeg.kneePivot;
+      characterState.rightHip = rightLeg.hipPivot;
+      characterState.rightKnee = rightLeg.kneePivot;
+      characterState.leftShoulder = leftShoulder;
+      characterState.leftElbow = leftElbow;
+      characterState.rightShoulder = rightShoulder;
+      characterState.rightElbow = rightElbow;
+      characterState.scanBeam = scanBeam;
+      characterState.auraRing = auraRing;
+      characterState.waypointMarker = waypointMarker;
+
+      return characterHitbox;
+    }
+
+    function initSpatialThreeEngine() {
+      const canvas = document.getElementById('spatialCanvas');
+      if (!window.THREE || !canvas) {
+        is3DMode = false;
+        toggleViewMode();
+        return;
+      }
+
+      try {
+        window.__threeInitialized = true;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x07070b);
+        scene.fog = new THREE.FogExp2(0x07070b, 0.017);
+
+        camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 180);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // -------------------------------------------------------------------
+        // SOPHISTICATED STUDIO & BIOLUMINESCENT LIGHTING (ZERO GLARE)
+        // -------------------------------------------------------------------
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.42));
+
+        const ivoryKeyLight = new THREE.DirectionalLight(0xf1f5f9, 0.85);
+        ivoryKeyLight.position.set(14, 26, 18);
+        scene.add(ivoryKeyLight);
+
+        const emeraldRimLight = new THREE.DirectionalLight(0x00f5d4, 0.45);
+        emeraldRimLight.position.set(-18, 14, -15);
+        scene.add(emeraldRimLight);
+
+        const amethystFillLight = new THREE.PointLight(0x9b5de5, 1.35, 36);
+        amethystFillLight.position.set(11, 6, 6);
+        scene.add(amethystFillLight);
+
+        const coreBeacon = new THREE.PointLight(0x00f5d4, 1.5, 32);
+        coreBeacon.position.set(0, 5, 0);
+        scene.add(coreBeacon);
+
+        // -------------------------------------------------------------------
+        // DEEP OBSIDIAN & SMOKED VOLCANIC BASALT CAMPUS FLOOR
+        // -------------------------------------------------------------------
+        const campusFloorMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(23, 24, 0.16, 72),
+          new THREE.MeshStandardMaterial({
+            color: 0x0b0d14,
+            emissive: 0x07090f,
+            emissiveIntensity: 0.3,
+            metalness: 0.55,
+            roughness: 0.38
+          })
+        );
+        campusFloorMesh.position.set(0, 0, 0);
+        scene.add(campusFloorMesh);
+
+        // Crisp Pearl-Ivory & Bioluminescent Emerald Perimeter Trim
+        const ivoryOuterTrim = new THREE.Mesh(
+          new THREE.RingGeometry(22.75, 22.92, 96),
+          new THREE.MeshBasicMaterial({ color: 0xf1f5f9, side: THREE.DoubleSide })
+        );
+        ivoryOuterTrim.rotation.x = -Math.PI / 2;
+        ivoryOuterTrim.position.y = 0.085;
+        scene.add(ivoryOuterTrim);
+
+        const emeraldOuterTrim = new THREE.Mesh(
+          new THREE.RingGeometry(22.95, 23.15, 96),
+          new THREE.MeshBasicMaterial({ color: 0x00f5d4, side: THREE.DoubleSide })
+        );
+        emeraldOuterTrim.rotation.x = -Math.PI / 2;
+        emeraldOuterTrim.position.y = 0.085;
+        scene.add(emeraldOuterTrim);
+
+        // Subtle Architectural Slate Grid Engraved on Basalt Floor
+        const floorGrid = new THREE.GridHelper(44, 44, 0x1e293b, 0x131722);
+        floorGrid.position.y = 0.082;
+        scene.add(floorGrid);
+
+        // Cosmic Starfield in Deep Obsidian Sky
+        const starCount = 340;
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount * 3; i += 3) {
+          starPositions[i] = (Math.random() - 0.5) * 95;
+          starPositions[i + 1] = Math.random() * 28 + 3;
+          starPositions[i + 2] = (Math.random() - 0.5) * 95;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0x00f5d4, size: 0.16, transparent: true, opacity: 0.55 });
+        scene.add(new THREE.Points(starGeo, starMat));
+
+        // Glowing Bioluminescent Data-Bus Conduits Connecting All Stations
+        const conduitTargets = [
+          [-11, 0.09, -5],
+          [11, 0.09, -5],
+          [-11, 0.09, 6],
+          [11, 0.09, 6],
+          [0, 0.09, 11.5],
+          [0, 0.09, -11.5]
+        ];
+        const highwayPackets = [];
+        conduitTargets.forEach((pt, idx) => {
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, 0.09, 0),
+            new THREE.Vector3(...pt)
+          ]);
+          const lineMat = new THREE.LineBasicMaterial({
+            color: idx % 2 === 0 ? 0x00f5d4 : 0x9b5de5,
+            transparent: true,
+            opacity: 0.65
+          });
+          scene.add(new THREE.Line(lineGeo, lineMat));
+
+          const pMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.11, 10, 10),
+            new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0x00f5d4 : 0xf5cb5c })
+          );
+          pMesh.userData = { end: new THREE.Vector3(...pt), offset: idx * 0.17 };
+          scene.add(pMesh);
+          highwayPackets.push(pMesh);
+        });
+
+        function registerClickableStation(mesh, zoneId, projectIdx = null) {
+          mesh.userData.zoneId = zoneId;
+          mesh.userData.projectIdx = projectIdx;
+          interactiveMeshes.push(mesh);
+        }
+
+        function createStationPlinth(x, z, radius, accentHex) {
+          const base = new THREE.Mesh(
+            new THREE.CylinderGeometry(radius, radius + 0.18, 0.18, 40),
+            new THREE.MeshStandardMaterial({ color: 0x0f121b, metalness: 0.72, roughness: 0.28 })
+          );
+          base.position.set(x, 0.17, z);
+          scene.add(base);
+
+          const ivoryEdgeRing = new THREE.Mesh(
+            new THREE.RingGeometry(radius - 0.04, radius + 0.03, 48),
+            new THREE.MeshBasicMaterial({ color: 0xf1f5f9, side: THREE.DoubleSide })
+          );
+          ivoryEdgeRing.rotation.x = -Math.PI / 2;
+          ivoryEdgeRing.position.set(x, 0.265, z);
+          scene.add(ivoryEdgeRing);
+
+          const accentRing = new THREE.Mesh(
+            new THREE.RingGeometry(radius - 0.18, radius - 0.06, 48),
+            new THREE.MeshBasicMaterial({ color: accentHex, side: THREE.DoubleSide })
+          );
+          accentRing.rotation.x = -Math.PI / 2;
+          accentRing.position.set(x, 0.265, z);
+          scene.add(accentRing);
+          return base;
+        }
+
+        // -------------------------------------------------------------------
+        // ADD GROUNDED, INTERACTIVE 3D GAYATHRI K CHARACTER
+        // -------------------------------------------------------------------
+        const characterHitbox = buildGroundedGayathriCharacter(scene);
+        characterHitbox.userData.isCharacter = true;
+        interactiveMeshes.push(characterHitbox);
+
+        // -------------------------------------------------------------------
+        // STATION 01: CLOUD CORE PLAZA [0, 0, 0]
+        // -------------------------------------------------------------------
+        createStationPlinth(0, 0, 2.6, 0x00f5d4);
+
+        const coreIcosa = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.95, 1),
+          new THREE.MeshStandardMaterial({
+            color: 0x0d0e14,
+            emissive: 0x00f5d4,
+            emissiveIntensity: 0.42,
+            metalness: 0.8,
+            roughness: 0.2
+          })
+        );
+        coreIcosa.position.set(0, 1.65, 0);
+        scene.add(coreIcosa);
+        registerClickableStation(coreIcosa, 1);
+
+        const coreWire = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.15, 1),
+          new THREE.MeshBasicMaterial({ color: 0x00f5d4, wireframe: true, transparent: true, opacity: 0.35 })
+        );
+        coreWire.position.set(0, 1.65, 0);
+        scene.add(coreWire);
+
+        const orbitRing1 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.65, 0.03, 16, 72),
+          new THREE.MeshBasicMaterial({ color: 0x9b5de5 })
+        );
+        orbitRing1.position.set(0, 1.65, 0);
+        orbitRing1.rotation.x = Math.PI / 3;
+        scene.add(orbitRing1);
+
+        const orbitRing2 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.95, 0.025, 16, 72),
+          new THREE.MeshBasicMaterial({ color: 0xf5cb5c })
+        );
+        orbitRing2.position.set(0, 1.65, 0);
+        orbitRing2.rotation.y = Math.PI / 3;
+        scene.add(orbitRing2);
+
+        // -------------------------------------------------------------------
+        // STATION 02: CI/CD & -85% COST LAB [-11, 0, -5]
+        // -------------------------------------------------------------------
+        createStationPlinth(-11, -5, 2.8, 0xf5cb5c);
+
+        for (let r = 0; r < 4; r++) {
+          const rx = -12.35 + r * 0.9;
+          const tower = new THREE.Mesh(
+            new THREE.BoxGeometry(0.55, 1.35, 0.8),
+            new THREE.MeshStandardMaterial({
+              color: 0x11131c,
+              emissive: 0x00f5d4,
+              emissiveIntensity: 0.35,
+              metalness: 0.65,
+              roughness: 0.3
+            })
+          );
+          tower.position.set(rx, 0.95, -5.6);
+          scene.add(tower);
+          registerClickableStation(tower, 2);
+        }
+
+        const dbBlock = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.75, 0.75, 0.95, 24),
+          new THREE.MeshStandardMaterial({
+            color: 0x11131c,
+            emissive: 0xf5cb5c,
+            emissiveIntensity: 0.48,
+            metalness: 0.7,
+            roughness: 0.25
+          })
+        );
+        dbBlock.position.set(-11, 0.74, -3.7);
+        scene.add(dbBlock);
+        registerClickableStation(dbBlock, 2);
+
+        const cicdPackets = [];
+        for (let p = 0; p < 8; p++) {
+          const pkt = new THREE.Mesh(
+            new THREE.SphereGeometry(0.09, 10, 10),
+            new THREE.MeshBasicMaterial({ color: 0x00f5d4 })
+          );
+          pkt.userData = { lane: p % 4, phase: p * 0.25 };
+          scene.add(pkt);
+          cicdPackets.push(pkt);
+        }
+
+        // -------------------------------------------------------------------
+        // STATION 03: K8S & GITOPS CLUSTER [11, 0, -5]
+        // -------------------------------------------------------------------
+        createStationPlinth(11, -5, 2.8, 0x00f5d4);
+
+        const argoCore = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.78, 0),
+          new THREE.MeshStandardMaterial({
+            color: 0x11131c,
+            emissive: 0x00f5d4,
+            emissiveIntensity: 0.55,
+            metalness: 0.7,
+            roughness: 0.2
+          })
+        );
+        argoCore.position.set(11, 1.45, -5);
+        scene.add(argoCore);
+        registerClickableStation(argoCore, 3);
+
+        const k8sPods = [];
+        for (let k = 0; k < 6; k++) {
+          const angle = (k / 6) * Math.PI * 2;
+          const px = 11 + Math.cos(angle) * 1.75;
+          const pz = -5 + Math.sin(angle) * 1.75;
+          const pod = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.36, 0.36, 0.85, 6),
+            new THREE.MeshStandardMaterial({
+              color: 0x121420,
+              emissive: k % 2 === 0 ? 0x00f5d4 : 0x9b5de5,
+              emissiveIntensity: 0.42
+            })
+          );
+          pod.position.set(px, 0.7, pz);
+          scene.add(pod);
+          registerClickableStation(pod, 3);
+          k8sPods.push(pod);
+        }
+
+        // -------------------------------------------------------------------
+        // STATION 04: DEVSECOPS SECURITY GATE [-11, 0, 6]
+        // -------------------------------------------------------------------
+        createStationPlinth(-11, 6, 2.8, 0xf5cb5c);
+
+        const secRings = [];
+        const secColors = [0x00f5d4, 0xf5cb5c, 0x9b5de5, 0x00f5d4];
+        for (let s = 0; s < 4; s++) {
+          const ringMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(1.05 - s * 0.07, 0.045, 14, 48),
+            new THREE.MeshStandardMaterial({
+              color: secColors[s],
+              emissive: secColors[s],
+              emissiveIntensity: 0.58
+            })
+          );
+          ringMesh.position.set(-11, 1.38, 4.65 + s * 0.9);
+          scene.add(ringMesh);
+          registerClickableStation(ringMesh, 4);
+          secRings.push(ringMesh);
+        }
+
+        const scanArtifact = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 0.45, 0.45),
+          new THREE.MeshBasicMaterial({ color: 0xf5cb5c, wireframe: true })
+        );
+        scanArtifact.position.set(-11, 1.38, 6);
+        scene.add(scanArtifact);
+
+        // -------------------------------------------------------------------
+        // STATION 05: AI / GPU INFERENCE RACK [11, 0, 6]
+        // -------------------------------------------------------------------
+        createStationPlinth(11, 6, 2.8, 0x9b5de5);
+
+        const gpuBlades = [];
+        for (let g = 0; g < 3; g++) {
+          const blade = new THREE.Mesh(
+            new THREE.BoxGeometry(1.45, 0.32, 1.05),
+            new THREE.MeshStandardMaterial({
+              color: 0x11131c,
+              emissive: g === 1 ? 0x00f5d4 : 0x9b5de5,
+              emissiveIntensity: 0.48,
+              metalness: 0.75,
+              roughness: 0.25
+            })
+          );
+          blade.position.set(10.25, 0.65 + g * 0.52, 6);
+          scene.add(blade);
+          registerClickableStation(blade, 5);
+          gpuBlades.push(blade);
+        }
+
+        const storageVault = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.65, 0.65, 1.5, 16),
+          new THREE.MeshStandardMaterial({
+            color: 0x11131c,
+            emissive: 0xf5cb5c,
+            emissiveIntensity: 0.45,
+            metalness: 0.7,
+            roughness: 0.25
+          })
+        );
+        storageVault.position.set(12.2, 1.0, 6);
+        scene.add(storageVault);
+        registerClickableStation(storageVault, 5);
+
+        // -------------------------------------------------------------------
+        // STATION 06: 6 PRODUCTION CASE STUDIES PLAZA [0, 0, 11.5]
+        // -------------------------------------------------------------------
+        const projectTowers = [];
+        PROJECTS.forEach((proj, idx) => {
+          const [px, , pz] = proj.offset;
+          createStationPlinth(px, pz, 1.25, proj.accent);
+
+          const monument = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.58, 0),
+            new THREE.MeshStandardMaterial({
+              color: 0x11131c,
+              emissive: proj.accent,
+              emissiveIntensity: 0.48,
+              metalness: 0.65,
+              roughness: 0.25
+            })
+          );
+          monument.position.set(px, 1.15, pz);
+          scene.add(monument);
+          registerClickableStation(monument, 6, idx);
+          projectTowers.push(monument);
+
+          createSpatialPin(
+            `P0${idx + 1} ${proj.shortName}`,
+            new THREE.Vector3(px, 2.0, pz),
+            () => {
+              activeZoneId = 6;
+              selectProjectIn3D(idx);
+            },
+            true
+          );
+        });
+
+        // -------------------------------------------------------------------
+        // STATION 07: CAREER JOURNEY & SKILLS OBSERVATORY [0, 0, -11.5]
+        // -------------------------------------------------------------------
+        createStationPlinth(0, -11.5, 3.2, 0x9b5de5);
+
+        const milestoneColors = [0xf5cb5c, 0x9b5de5, 0xf5cb5c, 0x00f5d4];
+        for (let m = 0; m < 4; m++) {
+          const mx = -2.4 + m * 1.6;
+          const height = 0.75 + m * 0.35;
+          const pillar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.62, height, 0.62),
+            new THREE.MeshStandardMaterial({
+              color: 0x11131c,
+              emissive: milestoneColors[m],
+              emissiveIntensity: 0.48
+            })
+          );
+          pillar.position.set(mx, 0.26 + height / 2, -11.5);
+          scene.add(pillar);
+          registerClickableStation(pillar, 7);
+        }
+
+        const skillSatellites = [];
+        SKILL_CATEGORIES.forEach((sc, idx) => {
+          const sat = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.24, 0),
+            new THREE.MeshBasicMaterial({ color: sc.color })
+          );
+          sat.userData = { angle: (idx / SKILL_CATEGORIES.length) * Math.PI * 2, idx };
+          scene.add(sat);
+          registerClickableStation(sat, 7);
+          skillSatellites.push(sat);
+        });
+
+        // -------------------------------------------------------------------
+        // MINIMAL PROJECTED SCREEN-SPACE STATION MARKERS
+        // -------------------------------------------------------------------
+        function createSpatialPin(text, worldVec3, onClickFn, isSubPin = false) {
+          const layer = document.getElementById('spatialPinsLayer');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSubPin
+            ? 'spatial-pin glass-panel px-2 py-0.5 rounded-lg font-mono text-[10px] text-ivoryEdge border border-white/15 shadow-lg'
+            : 'spatial-pin glass-panel px-3 py-1 rounded-full font-mono text-[11px] font-semibold text-emeraldBio border border-emeraldBio/40 shadow-xl';
+          btn.textContent = text;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onClickFn();
+          });
+          layer.appendChild(btn);
+          pinElements.push({ el: btn, pos: worldVec3 });
+        }
+
+        Object.values(STATIONS).forEach((st) => {
+          if (st.pinPos && st.pinLabel) {
+            createSpatialPin(st.pinLabel, new THREE.Vector3(...st.pinPos), () => walkToStation(st.id), false);
+          }
+        });
+
+        // -------------------------------------------------------------------
+        // INTERACTIVE CLICK-TO-WALK ON FLOOR, CLICK STATIONS & WASD MOVEMENT
+        // -------------------------------------------------------------------
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let hoveredObj = null;
+
+        let isPointerDown = false;
+        let downX = 0;
+        let downY = 0;
+        let prevX = 0;
+        let prevY = 0;
+
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isPointerDown = true;
+          downX = prevX = e.clientX;
+          downY = prevY = e.clientY;
+          camState.isFlying = false;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+          if (!isPointerDown) {
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(interactiveMeshes, false);
+            if (hits.length > 0) {
+              hoveredObj = hits[0].object;
+              canvas.style.cursor = 'pointer';
+            } else {
+              hoveredObj = null;
+              canvas.style.cursor = 'grab';
+            }
+            return;
+          }
+
+          canvas.style.cursor = 'grabbing';
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+
+          camState.desiredSpherical.theta -= dx * 0.0065;
+          camState.desiredSpherical.phi = THREE.MathUtils.clamp(
+            camState.desiredSpherical.phi - dy * 0.0055,
+            0.25,
+            1.45
+          );
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!isPointerDown) return;
+          isPointerDown = false;
+          canvas.style.cursor = hoveredObj ? 'pointer' : 'grab';
+
+          const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+          if (moveDist < 6) {
+            const rect = canvas.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+
+            // 1. Check click on 3D Gayathri character or any infrastructure station
+            const objHits = raycaster.intersectObjects(interactiveMeshes, false);
+            if (objHits.length > 0) {
+              const hit = objHits[0].object;
+              if (hit.userData.isCharacter) {
+                characterState.greetTimer = 1.6;
+                walkToStation(1);
+                showToast('Gayathri K — DevOps, DevSecOps & AI/MLOps Engineer');
+                return;
+              }
+              if (hit.userData.projectIdx !== null && hit.userData.projectIdx !== undefined) {
+                activeZoneId = 6;
+                selectProjectIn3D(hit.userData.projectIdx);
+                return;
+              }
+              if (hit.userData.zoneId !== undefined) {
+                walkToStation(hit.userData.zoneId);
+                return;
+              }
+            }
+
+            // 2. Otherwise click anywhere on the campus floor to walk Gayathri there
+            const floorHits = raycaster.intersectObject(campusFloorMesh, false);
+            if (floorHits.length > 0) {
+              const pt = floorHits[0].point;
+              const clampedX = THREE.MathUtils.clamp(pt.x, -19.5, 19.5);
+              const clampedZ = THREE.MathUtils.clamp(pt.z, -19.5, 19.5);
+              window.__commandWalkGayathri([clampedX, 0.08, clampedZ], [clampedX, 0.08, clampedZ], 0x00f5d4);
+              updateStatusPill(`Walking to (${clampedX.toFixed(1)}, ${clampedZ.toFixed(1)})`);
+            }
+          }
+        });
+
+        canvas.addEventListener(
+          'wheel',
+          (e) => {
+            e.preventDefault();
+            camState.desiredSpherical.radius = THREE.MathUtils.clamp(
+              camState.desiredSpherical.radius + e.deltaY * 0.012,
+              4.5,
+              36
+            );
+          },
+          { passive: false }
+        );
+
+        const keysPressed = {};
+        window.addEventListener('keydown', (e) => {
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+          keysPressed[e.key.toLowerCase()] = true;
+        });
+        window.addEventListener('keyup', (e) => {
+          keysPressed[e.key.toLowerCase()] = false;
+        });
+
+        window.addEventListener('resize', () => {
+          if (!renderer || !camera) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // -------------------------------------------------------------------
+        // MAIN 60FPS ANIMATION LOOP
+        // -------------------------------------------------------------------
+        const clock = new THREE.Clock();
+
+        window.startRenderLoop = function () {
+          function animate() {
+            if (!is3DMode) return;
+            animFrameId = requestAnimationFrame(animate);
+            const dt = Math.min(clock.getDelta(), 0.05);
+            const elapsed = clock.getElapsedTime();
+
+            // 1. Direct WASD / Arrow Key Walking for Gayathri K
+            let moveX = 0;
+            let moveZ = 0;
+            if (keysPressed['w'] || keysPressed['arrowup']) moveZ -= 1;
+            if (keysPressed['s'] || keysPressed['arrowdown']) moveZ += 1;
+            if (keysPressed['a'] || keysPressed['arrowleft']) moveX -= 1;
+            if (keysPressed['d'] || keysPressed['arrowright']) moveX += 1;
+
+            if (moveX !== 0 || moveZ !== 0) {
+              const forward = new THREE.Vector3();
+              camera.getWorldDirection(forward);
+              forward.y = 0;
+              forward.normalize();
+              const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+
+              const stepVec = new THREE.Vector3()
+                .addScaledVector(right, moveX)
+                .addScaledVector(forward, -moveZ)
+                .normalize()
+                .multiplyScalar(5.4 * dt);
+
+              characterState.pos.add(stepVec);
+              characterState.pos.x = THREE.MathUtils.clamp(characterState.pos.x, -19.5, 19.5);
+              characterState.pos.z = THREE.MathUtils.clamp(characterState.pos.z, -19.5, 19.5);
+              characterState.desiredPos.copy(characterState.pos);
+              characterState.lookTarget.copy(characterState.pos).add(stepVec);
+              characterState.isWalking = true;
+              if (characterState.waypointMarker) characterState.waypointMarker.visible = false;
+            } else {
+              // Autonomous Walk Toward Clicked Waypoint / Station
+              const toDest = new THREE.Vector3().subVectors(characterState.desiredPos, characterState.pos);
+              toDest.y = 0;
+              const dist = toDest.length();
+
+              if (dist > 0.08) {
+                characterState.isWalking = true;
+                const step = Math.min(dist, 4.6 * dt);
+                toDest.normalize();
+                characterState.pos.addScaledVector(toDest, step);
+                characterState.lookTarget.copy(characterState.pos).add(toDest);
+              } else {
+                characterState.isWalking = false;
+                if (characterState.waypointMarker) characterState.waypointMarker.visible = false;
+              }
+            }
+
+            // 2. Articulated Stride, Knee Bend, Arm Swing & Tablet Inspection Pose
+            if (characterState.root) {
+              characterState.root.position.set(characterState.pos.x, 0.08, characterState.pos.z);
+
+              // Smooth heading rotation
+              const lookDir = new THREE.Vector3().subVectors(characterState.lookTarget, characterState.pos);
+              if (lookDir.lengthSq() > 0.0005) {
+                const desiredYaw = Math.atan2(lookDir.x, lookDir.z);
+                let diff = desiredYaw - characterState.heading;
+                while (diff > Math.PI) diff -= Math.PI * 2;
+                while (diff < -Math.PI) diff += Math.PI * 2;
+                characterState.heading += diff * 0.14;
+              }
+              characterState.root.rotation.y = characterState.heading;
+
+              if (characterState.isWalking) {
+                characterState.walkPhase += dt * 11.5;
+                const swing = Math.sin(characterState.walkPhase) * 0.55;
+                const leftKneeBend = Math.max(0, -Math.sin(characterState.walkPhase)) * 0.65;
+                const rightKneeBend = Math.max(0, Math.sin(characterState.walkPhase)) * 0.65;
+
+                characterState.leftHip.rotation.x = swing;
+                characterState.leftKnee.rotation.x = leftKneeBend;
+                characterState.rightHip.rotation.x = -swing;
+                characterState.rightKnee.rotation.x = rightKneeBend;
+
+                // Natural right arm swing while left arm steadies holographic tablet
+                characterState.rightShoulder.rotation.x = swing * 0.65;
+                characterState.rightElbow.rotation.x = -0.25;
+                characterState.leftShoulder.rotation.x = Math.sin(characterState.walkPhase) * 0.06;
+
+                // Subtle walking vertical cadence
+                characterState.pelvis.position.y = 0.92 + Math.abs(Math.cos(characterState.walkPhase)) * 0.03;
+                if (characterState.scanBeam) characterState.scanBeam.visible = false;
+              } else {
+                // Smoothly return legs to grounded stance
+                characterState.leftHip.rotation.x *= 0.82;
+                characterState.leftKnee.rotation.x *= 0.82;
+                characterState.rightHip.rotation.x *= 0.82;
+                characterState.rightKnee.rotation.x *= 0.82;
+                characterState.pelvis.position.y = 0.92 + Math.sin(elapsed * 2.2) * 0.008;
+
+                // Interactive Gesture or Tablet Operation Pose at Station
+                if (characterState.greetTimer > 0) {
+                  characterState.greetTimer = Math.max(0, characterState.greetTimer - dt);
+                  characterState.rightShoulder.rotation.x = -1.65;
+                  characterState.rightShoulder.rotation.z = 0.35 + Math.sin(elapsed * 12) * 0.25;
+                  characterState.rightElbow.rotation.x = -0.5;
+                } else {
+                  characterState.rightShoulder.rotation.z *= 0.85;
+                  characterState.rightShoulder.rotation.x = -0.62 + Math.sin(elapsed * 2.4) * 0.06;
+                  characterState.rightElbow.rotation.x = -0.85;
+                }
+
+                if (characterState.scanBeam) {
+                  characterState.scanBeam.visible = true;
+                  characterState.scanBeam.material.opacity = 0.12 + Math.sin(elapsed * 4.5) * 0.05;
+                }
+              }
+
+              if (characterState.auraRing) {
+                characterState.auraRing.rotation.z = elapsed * 0.7;
+                characterState.auraRing.scale.setScalar(1 + Math.sin(elapsed * 3) * 0.04);
+              }
+              if (characterState.waypointMarker && characterState.waypointMarker.visible) {
+                characterState.waypointMarker.scale.setScalar(1 + Math.sin(elapsed * 7) * 0.15);
+              }
+
+              // Camera Follow Mode
+              if (isFollowAvatar) {
+                camState.desiredTarget.set(characterState.pos.x, 1.32, characterState.pos.z);
+              }
+            }
+
+            // 3. Smooth Camera Rig Interpolation
+            camState.target.lerp(camState.desiredTarget, 0.09);
+            camState.spherical.radius += (camState.desiredSpherical.radius - camState.spherical.radius) * 0.09;
+            camState.spherical.phi += (camState.desiredSpherical.phi - camState.spherical.phi) * 0.09;
+            camState.spherical.theta += (camState.desiredSpherical.theta - camState.spherical.theta) * 0.09;
+
+            const offsetVec = new THREE.Vector3().setFromSpherical(camState.spherical);
+            camera.position.copy(camState.target).add(offsetVec);
+            camera.lookAt(camState.target);
+
+            // 4. Live Campus Hardware Animations
+            coreIcosa.rotation.y = elapsed * 0.35;
+            coreWire.rotation.y = -elapsed * 0.22;
+            orbitRing1.rotation.z = elapsed * 0.45;
+            orbitRing2.rotation.x = elapsed * 0.35;
+
+            highwayPackets.forEach((pkt) => {
+              const t = (elapsed * 0.38 + pkt.userData.offset) % 1;
+              pkt.position.lerpVectors(new THREE.Vector3(0, 0.12, 0), pkt.userData.end, t);
+            });
+
+            const speedMult = isTurboBuildActive ? 1.5 : 0.35;
+            cicdPackets.forEach((pkt) => {
+              const lane = isTurboBuildActive ? pkt.userData.lane : 0;
+              const rx = -12.35 + lane * 0.9;
+              const t = (elapsed * speedMult + pkt.userData.phase) % 1;
+              pkt.position.set(rx, 1.75, -6.3 + t * 2.9);
+              pkt.material.color.setHex(isTurboBuildActive ? 0x00f5d4 : 0xf5cb5c);
+            });
+
+            argoCore.rotation.y = elapsed * 0.75;
+            if (gitopsSyncPulse > 0) gitopsSyncPulse = Math.max(0, gitopsSyncPulse - dt * 0.7);
+            k8sPods.forEach((pod, idx) => {
+              pod.position.y = 0.7 + Math.sin(elapsed * 2 + idx) * 0.08 + gitopsSyncPulse * 0.35;
+              pod.material.emissiveIntensity = 0.42 + gitopsSyncPulse * 0.85;
+            });
+
+            if (devsecScanPulse > 0) devsecScanPulse = Math.max(0, devsecScanPulse - dt * 0.6);
+            secRings.forEach((r, idx) => {
+              r.rotation.z = elapsed * (0.55 + idx * 0.2) * (idx % 2 === 0 ? 1 : -1);
+              r.material.emissiveIntensity = 0.5 + devsecScanPulse * 0.9;
+            });
+            scanArtifact.position.z = 4.3 + ((elapsed * (0.8 + devsecScanPulse * 2.2)) % 3.6);
+            scanArtifact.rotation.y = elapsed * 1.6;
+
+            if (gpuInferencePulse > 0) gpuInferencePulse = Math.max(0, gpuInferencePulse - dt * 0.65);
+            gpuBlades.forEach((blade, idx) => {
+              blade.material.emissiveIntensity = 0.45 + Math.sin(elapsed * 3 + idx) * 0.15 + gpuInferencePulse * 0.9;
+            });
+
+            projectTowers.forEach((mon, idx) => {
+              mon.rotation.y = elapsed * 0.5 + idx;
+              const isSelected = activeZoneId === 6 && idx === activeProjectIndex;
+              const s = isSelected ? 1.25 : 1.0;
+              mon.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
+            });
+
+            skillSatellites.forEach((sat) => {
+              const a = sat.userData.angle + elapsed * 0.38;
+              sat.position.set(Math.cos(a) * 2.8, 1.45 + Math.sin(elapsed * 2 + sat.userData.idx) * 0.16, -11.5 + Math.sin(a) * 1.9);
+              sat.rotation.y = elapsed;
+            });
+
+            // 5. Update Projected Screen-Space Station Markers
+            const halfW = window.innerWidth / 2;
+            const halfH = window.innerHeight / 2;
+            pinElements.forEach((pin) => {
+              const projected = pin.pos.clone().project(camera);
+              if (projected.z > 1) {
+                pin.el.style.display = 'none';
+              } else {
+                const x = projected.x * halfW + halfW;
+                const y = -projected.y * halfH + halfH;
+                pin.el.style.display = 'block';
+                pin.el.style.left = `${x}px`;
+                pin.el.style.top = `${y}px`;
+              }
+            });
+
+            renderer.render(scene, camera);
+          }
+          animate();
+        };
+
+        startRenderLoop();
+      } catch (err) {
+        is3DMode = false;
+        toggleViewMode();
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APPLICATION ON WINDOW LOAD
+    // =========================================================================
+    // If a phone/tablet is rotated back to portrait while viewing 3D, return safely to 2D.
+    // Rotating to landscape leaves the current 2D view intact; the user can choose 3D.
+    function enforceSmallDeviceOrientation() {
+      if (isSmallDevice() && !isLandscape() && is3DMode) {
+        toggleViewMode();
+        showToast('Switched to 2D for portrait viewing. Rotate to landscape for 3D.');
+      }
+    }
+    window.addEventListener('resize', enforceSmallDeviceOrientation, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(enforceSmallDeviceOrientation, 120), { passive: true });
+
+    window.addEventListener('load', () => {
+      renderDrawerForZone(1);
+      if (is3DMode) {
+        initSpatialThreeEngine();
+      } else {
+        document.body.classList.remove('mode-3d');
+        document.body.classList.add('mode-2d');
+        document.getElementById('spatialViewport').classList.add('hidden');
+        document.getElementById('structured2DView').classList.remove('hidden');
+        document.getElementById('viewModeLabel').textContent = '3D View';
+        renderStructured2DPage();
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeResumeModal();
+    });
+  </script>
+</body>
+</html>
